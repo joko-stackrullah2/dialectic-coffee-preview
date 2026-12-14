@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Dialectic Coffee & Roastery — Responsive Breakpoints
+   Content-driven adaptation across 360px, 768px, 1024px, and 1440px+
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .site-nav {
+    display: none;
+  }
+
+  .site-header__mobile-actions {
+    display: inline-flex;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .page-banner__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 4rem;
+  }
+
+  .brand-lockup__sub {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .segmented-tabs {
+    inline-size: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-inline-end: var(--space-8);
+    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .segmented-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .segmented-tab {
+    flex-shrink: 0;
+  }
+}

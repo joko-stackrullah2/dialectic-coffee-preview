@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <circle cx="32" cy="32" r="30" fill="#11100F" stroke="#D6AB5C" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="26" stroke="#D6AB5C" stroke-width="0.75" stroke-opacity="0.5"/>
+  <g transform="translate(32 23)">
+    <ellipse cx="-6.5" cy="0" rx="4.4" ry="6.2" transform="rotate(-22 -6.5 0)" stroke="#D6AB5C" stroke-width="1.5"/>
+    <path d="M-8.5 -4.2 C-6.2 -1.2 -6.8 1.4 -4.5 4.2" stroke="#D6AB5C" stroke-width="1.2" stroke-linecap="round"/>
+    <ellipse cx="6.5" cy="0" rx="4.4" ry="6.2" transform="rotate(22 6.5 0)" stroke="#D6AB5C" stroke-width="1.5"/>
+    <path d="M8.5 -4.2 C6.2 -1.2 6.8 1.4 4.5 4.2" stroke="#D6AB5C" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <line x1="16" y1="36.5" x2="48" y2="36.5" stroke="#D6AB5C" stroke-width="0.9" stroke-opacity="0.7"/>
+  <path d="M22.5 42.5 H26.2 C28.8 42.5 30.4 44.1 30.4 46.6 C30.4 49.1 28.8 50.7 26.2 50.7 H22.5 V42.5 Z M24.4 44.1 V49.1 H26.1 C27.7 49.1 28.5 48.1 28.5 46.6 C28.5 45.1 27.7 44.1 26.1 44.1 H24.4 Z" fill="#D6AB5C"/>
+  <path d="M40.8 44.4 C39.9 43.9 38.9 43.8 37.9 44.1 C36.5 44.5 35.8 45.4 35.8 46.6 C35.8 47.9 36.6 48.8 38.0 49.1 C39.0 49.3 40.0 49.1 40.8 48.6 L41.5 50.1 C40.4 50.7 39.2 50.9 37.8 50.8 C35.4 50.5 33.8 48.9 33.8 46.6 C33.8 44.3 35.4 42.7 37.9 42.4 C39.2 42.2 40.4 42.5 41.5 43.0 L40.8 44.4 Z" fill="#D6AB5C"/>
+</svg>

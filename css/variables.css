@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Dialectic Coffee & Roastery — Design Tokens
+   Two-tier architecture: Primitives (derived from Dialectic's obsidian &
+   burnished gold packaging/crest) -> Semantic Role Tokens.
+   ========================================================================== */
+
+:root {
+  /* --- Primitive Color Ramps (sRGB baseline, OKLCH-calibrated lightness) --- */
+  --stone-50: #f7f5f0;
+  --stone-100: #efece5;
+  --stone-200: #dfd9cd;
+  --stone-300: #c8c0b1;
+
+  --obsidian-950: #11100f;
+  --obsidian-900: #1a1816;
+  --obsidian-800: #262320;
+  --obsidian-700: #38332e;
+
+  --ink-950: #141311;
+  --ink-700: #3d3934;
+  --ink-600: #57524b;
+
+  --paper-50: #f5f2eb;
+  --paper-200: #dbd5c9;
+  --paper-400: #b2aba0;
+
+  --gold-400: #d6ab5c; /* 8.6:1 contrast on #11100F */
+  --gold-500: #c29542;
+  --gold-700: #825d16; /* 5.4:1 contrast on #F7F5F0 (WCAG AA) */
+  --gold-800: #66480f;
+
+  /* --- Semantic Role Tokens (Light Gallery Default) --- */
+  --color-bg-page: var(--stone-50);
+  --color-bg-subtle: var(--stone-100);
+  --color-bg-inverse: var(--obsidian-950);
+  --color-bg-inverse-elevated: var(--obsidian-900);
+
+  --color-text-primary: var(--ink-950);
+  --color-text-secondary: var(--ink-700);
+  --color-text-muted: var(--ink-600);
+  --color-text-inverse: var(--paper-50);
+  --color-text-inverse-muted: var(--paper-400);
+
+  --color-accent: var(--gold-700);
+  --color-accent-hover: var(--gold-800);
+  --color-accent-inverse: var(--gold-400);
+
+  --color-border: var(--stone-200);
+  --color-border-strong: var(--stone-300);
+  --color-border-inverse: rgba(245, 242, 235, 0.14);
+  --color-border-inverse-strong: rgba(245, 242, 235, 0.28);
+
+  --color-focus: var(--gold-700);
+  --color-selection-bg: var(--obsidian-950);
+  --color-selection-text: var(--paper-50);
+
+  /* Semantic E-Commerce Status Tokens (WCAG AA on #F7F5F0) */
+  --color-success: #245c36;
+  --color-success-bg: #e7f1ea;
+  --color-warning: #7c510d;
+  --color-warning-bg: #f6eedc;
+  --color-danger: #9e2a22;
+  --color-danger-bg: #f8e9e7;
+  --color-info: #2d4c68;
+  --color-info-bg: #e8eef3;
+
+  --image-outline-light: rgba(17, 16, 15, 0.1);
+  --image-outline-dark: rgba(245, 242, 235, 0.12);
+
+  /* --- Typography (Strictly 2 Families, 3 Body Scale Steps) --- */
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Hero H1 (exempt from 3-step body discipline) */
+  --text-hero: clamp(2.75rem, 6.2vw, 5.5rem);
+
+  /* 3 Body Scale Steps */
+  --text-heading: clamp(1.75rem, 2.7vw, 2.5rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  /* --- Spacing Scale (4px / 0.25rem increments) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* --- Layout & Chrome --- */
+  --container-max: 82rem; /* 1312px */
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --header-height: 4.5rem;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* --- Motion Tokens (Emil Kowalski / Animate Skill) --- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-panel: 340ms;
+
+  /* --- Fixed Z-Index Scale --- */
+  --z-base: 1;
+  --z-header: 40;
+  --z-drawer-backdrop: 60;
+  --z-drawer: 70;
+  --z-toast: 90;
+  --z-floating: 50;
+  --z-skip: 100;
+}
+
+@supports (color: oklch(0.5 0.1 80)) {
+  :root {
+    --image-outline-light: oklch(0 0 0 / 0.1);
+    --image-outline-dark: oklch(1 0 0 / 0.1);
+  }
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>Our Story | Dialectic Coffee &amp; Roastery Malang</title>
+  <meta name="description" content="How Dialectic Coffee &amp; Roastery connects East Java highland coffee harvesting and small-batch Karangploso roasting with Malang's everyday coffee discussion culture.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/dialectic-crest.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/story.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="../index.html" aria-label="Dialectic Coffee and Roastery Home">
+        <img class="brand-lockup__mark" src="../assets/icons/dialectic-crest.svg" alt="" width="36" height="36">
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name" translate="no">Dialectic</span>
+          <span class="brand-lockup__sub">Coffee &amp; Roastery</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="../index.html">Home</a></li>
+          <li><a class="site-nav__link" href="shop.html">Shop</a></li>
+          <li><a class="site-nav__link" href="coffee.html">Coffee &amp; Roastery</a></li>
+          <li><a class="site-nav__link" href="menu.html">Menu</a></li>
+          <li><a class="site-nav__link" href="story.html" aria-current="page">Our Story</a></li>
+          <li><a class="site-nav__link" href="locations.html">Visit Us</a></li>
+        </ul>
+        <div class="site-nav__actions">
+          <a class="site-nav__social" href="https://www.instagram.com/dialecticcafe/" target="_blank" rel="noopener noreferrer" aria-label="Follow Dialectic Café on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <button class="cart-trigger" type="button" data-cart-trigger aria-label="Open shopping bag (0 items)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8h12l-1 12H7L6 8Z"/>
+              <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+            </svg>
+            <span class="cart-trigger__count is-empty" data-cart-count>0</span>
+          </button>
+          <a class="btn btn--primary btn--header" href="https://gofood.co.id/malang/restaurant/dialectic-caf-dinoyo-290f9297-e262-4bbb-82da-34d819224993" target="_blank" rel="noopener noreferrer">
+            Order on GoFood
+          </a>
+        </div>
+      </nav>
+
+      <div class="site-header__mobile-actions">
+        <button class="cart-trigger" type="button" data-cart-trigger aria-label="Open shopping bag (0 items)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="cart-trigger__count is-empty" data-cart-count>0</span>
+        </button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
+          <span>Menu</span>
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+  <aside id="mobile-nav-drawer" class="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+    <div>
+      <div class="nav-drawer__top">
+        <span class="brand-lockup">
+          <img class="brand-lockup__mark" src="../assets/icons/dialectic-crest.svg" alt="" width="34" height="34">
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name" translate="no">Dialectic</span>
+            <span class="brand-lockup__sub">Coffee &amp; Roastery</span>
+          </span>
+        </span>
+        <button class="nav-drawer__close" type="button" data-nav-close aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation">
+        <ul class="nav-drawer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="coffee.html">Coffee &amp; Roastery</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="story.html" aria-current="page">Our Story</a></li>
+          <li><a href="locations.html">Visit Us</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="nav-drawer__foot">
+      <a class="btn btn--accent" href="https://gofood.co.id/malang/restaurant/dialectic-caf-dinoyo-290f9297-e262-4bbb-82da-34d819224993" target="_blank" rel="noopener noreferrer">Order on GoFood</a>
+      <p class="nav-drawer__meta tabular">Karangploso · 16.30 to 24.00 WIB · 0895-2426-0970</p>
+      <div class="nav-drawer__socials">
+        <a href="https://www.instagram.com/dialecticcafe/" target="_blank" rel="noopener noreferrer">@dialecticcafe</a>
+        <a href="https://www.instagram.com/dialecticroastery/" target="_blank" rel="noopener noreferrer">@dialecticroastery</a>
+        <a href="https://share.google/WCXDDZ19Tt8TYawcn" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="story-page-title">
+      <div class="container">
+        <div class="page-banner__grid">
+          <h1 id="story-page-title" class="hero-title">Coffee made for conversation, grounded in East Java.</h1>
+          <p class="prose">
+            Dialectic began in Malang as a place where students, readers, and coffee drinkers gather without rush. Today that same spirit links our in-house roastery in Karangploso with our daily bars.
+          </p>
+        </div>
+
+        <div class="story-hero-media media-frame ratio-16-9">
+          <img
+            src="../assets/images/cafe-evening.webp"
+            alt="Evening specialty coffee bar with warm wood tables, ceramic cups, and open notebook"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="sync"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="philosophy-heading">
+      <div class="container editorial-essay" data-reveal>
+        <h2 id="philosophy-heading" class="editorial-essay__lead">
+          Dialektika means ideas sharpen when people sit across the same table.
+        </h2>
+        <div class="editorial-essay__columns">
+          <p class="prose">
+            In Malang, coffee shops have long functioned as living rooms for university discussions, late-night assignments, book talks, and quiet personal reading. Dialectic took its name directly from that culture: a table where honest dialogue meets honest regional coffee.
+          </p>
+          <p class="prose">
+            Rather than treating specialty coffee as a distant luxury, our bars keep everyday brews accessible while still respecting every stage behind the cup. Guests sit down for a traditional Kopi Tubruk, a measured V60 pour-over, or a chilled Es Kopi Susu knowing the beans were roasted fresh by the same team pouring them.
+          </p>
+          <p class="prose">
+            Through series like Trivia Dialectic on @dialecticcafe, we also share straightforward coffee knowledge so newcomers and home brewers alike feel welcome asking questions at the bar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" aria-labelledby="one-brand-heading">
+      <div class="container dual-identity">
+        <div class="media-frame ratio-3-2 media-zoom" data-reveal>
+          <img
+            src="../assets/images/highland-drying.webp"
+            alt="Raised wooden beds drying honey-processed coffee beans beneath misty East Java hills"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <div data-reveal>
+          <h2 id="one-brand-heading" class="section-heading">
+            One connected house across roastery and café.
+          </h2>
+          <div class="dual-identity__blocks">
+            <div class="dual-identity__block">
+              <h3 class="item-heading accent-text">@dialecticroastery · Post-harvest and roasting</h3>
+              <p class="prose">
+                Handles post-harvest highland processing (Pasca Panen) and small-batch roasting in Karangploso, focusing especially on Malang mountain origins from Arjuno, Panderman, and Gunung Kawi alongside Nusantara single origins.
+              </p>
+            </div>
+            <div class="dual-identity__block">
+              <h3 class="item-heading accent-text">@dialecticcafe · Daily bar hospitality</h3>
+              <p class="prose">
+                Brings those fresh roasts directly to two active Malang spots: our evening bar at Rest Area Karangploso (Donowarih) and our campus coffee counter on the second floor of Perpustakaan Kampus Widyagama.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="commitments-heading">
+      <div class="container">
+        <h2 id="commitments-heading" class="section-heading" data-reveal>What guides every roast and pour</h2>
+        <div class="commitments-grid" data-reveal>
+          <article class="commitment-cell">
+            <h3 class="item-heading">Native Malang harvests first</h3>
+            <p class="prose">
+              We champion coffee grown on Malang's surrounding volcanic slopes, including Mount Arjuno, Mount Panderman, and Gunung Kawi, keeping local agricultural craft front and center.
+            </p>
+          </article>
+          <article class="commitment-cell">
+            <h3 class="item-heading">In-house freshness</h3>
+            <p class="prose">
+              Roasting on our own machine ensures tight quality control from green bean to cup and lets home brewers take home freshly packed 200g whole-bean or ground coffee.
+            </p>
+          </article>
+          <article class="commitment-cell">
+            <h3 class="item-heading">Unpretentious hospitality</h3>
+            <p class="prose">
+              Comfortable tables, reliable Wi-Fi, power outlets, and accessible pricing keep specialty coffee open to students, travellers passing Karangploso, and lifelong coffee enthusiasts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--subtle" aria-labelledby="story-next-heading">
+      <div class="container story-closing">
+        <div class="story-closing__copy" data-reveal>
+          <h2 id="story-next-heading" class="section-heading">See the beans behind the bar.</h2>
+          <p class="prose">
+            Explore our Malang single-origin lineup, packaged 200g roastery bags, and the manual and espresso methods we brew every evening.
+          </p>
+          <a class="btn btn--primary" href="coffee.html">Explore coffee &amp; roastery</a>
+        </div>
+        <div class="media-frame ratio-3-2 media-zoom" data-reveal>
+          <img
+            src="../assets/images/tubruk-manual.webp"
+            alt="Stoneware cup of Kopi Tubruk, brass cupping spoon, glass server, and whole roasted beans on pale stone"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand-lockup" href="../index.html">
+            <img class="brand-lockup__mark" src="../assets/icons/dialectic-crest.svg" alt="" width="36" height="36" loading="lazy">
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__name" translate="no">Dialectic</span>
+              <span class="brand-lockup__sub">Coffee &amp; Roastery</span>
+            </span>
+          </a>
+          <p class="footer-address">
+            Independent specialty coffee roastery and café in Malang, East Java. Roasting Mount Arjuno, Panderman, and Gunung Kawi harvests for the bar and home brewers.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="shop.html">Online Shop</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="coffee.html">Coffee &amp; Roastery</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="locations.html">Visit Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Visit &amp; Order</h2>
+          <ul class="footer-list">
+            <li><a href="https://share.google/WCXDDZ19Tt8TYawcn" target="_blank" rel="noopener noreferrer">Google Maps (Karangploso)</a></li>
+            <li><a href="https://gofood.co.id/malang/restaurant/dialectic-caf-dinoyo-290f9297-e262-4bbb-82da-34d819224993" target="_blank" rel="noopener noreferrer">Order on GoFood (Dinoyo)</a></li>
+            <li><a class="tabular" href="tel:+6289524260970">Phone: 0895-2426-0970</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Official Channels</h2>
+          <ul class="footer-list">
+            <li><a href="https://www.instagram.com/dialecticcafe/" target="_blank" rel="noopener noreferrer">Instagram · @dialecticcafe</a></li>
+            <li><a href="https://www.instagram.com/dialecticroastery/" target="_blank" rel="noopener noreferrer">Instagram · @dialecticroastery</a></li>
+          </ul>
+          <address class="footer-address">
+            Rest Area, Jl. Raya Karang Juwet No. 2 Blok 2, Bonowarih, Karang Ploso, Kab. Malang 65152
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dialectic Coffee &amp; Roastery, Malang. Website concept proposal.</p>
+        <p>Crafted with pure HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

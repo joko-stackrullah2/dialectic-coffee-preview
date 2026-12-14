@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Dialectic Coffee & Roastery — Order Confirmation & Receipt Styles
+   ========================================================================== */
+
+.order-shell {
+  padding-block-start: var(--header-height);
+}
+
+.order-banner {
+  padding-block: clamp(2.5rem, 5vw, 4rem) var(--space-8);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.order-main {
+  padding-block: var(--space-10) var(--space-20);
+}
+
+.order-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-strong);
+  border-inline-start: 3px solid var(--color-success);
+  margin-block-end: var(--space-8);
+}
+
+.order-hero-bar__id {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.order-hero-bar__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.order-notice-demo {
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-inline-start: 3px solid var(--color-warning);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin-block-end: var(--space-8);
+}
+
+.order-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding-block-end: var(--space-8);
+  margin-block-end: var(--space-8);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.order-meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-page);
+}
+
+.order-meta-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  margin-block-end: var(--space-1);
+}
+
+.order-meta-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.order-receipt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.order-items-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-text-primary);
+}
+
+.order-item-row {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.order-item-row__img {
+  inline-size: 68px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background-color: var(--obsidian-900);
+}
+
+.order-item-row__name {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.order-item-row__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.order-item-row__subtotal {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.order-summary-card {
+  padding: var(--space-6);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.order-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.order-summary-row--discount {
+  color: var(--color-success);
+}
+
+.order-summary-row--total {
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+}
+
+/* Recent Demo Orders History Strip */
+.order-history {
+  margin-block-start: var(--space-16);
+  padding-block-start: var(--space-10);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.order-history__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.order-history__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-page);
+  transition-property: border-color, background-color;
+  transition-duration: var(--duration-ui);
+}
+
+.order-history__item[aria-current="page"] {
+  border-color: var(--color-text-primary);
+  background-color: var(--color-bg-subtle);
+}
+
+.order-empty {
+  padding-block: var(--space-16);
+  border-block: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+@media (max-width: 960px) {
+  .order-meta-grid,
+  .order-receipt-grid,
+  .order-history__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .order-actions .btn {
+    inline-size: 100%;
+  }
+
+  .order-item-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .order-item-row__subtotal {
+    grid-column: 2;
+  }
+}
+
+/* Clean Print Stylesheet for Print Order Summary */
+@media print {
+  .site-header,
+  .nav-drawer,
+  .drawer-backdrop,
+  .site-footer,
+  .back-to-top,
+  .demo-strip,
+  .store-progress,
+  .order-actions,
+  .order-history,
+  .toast-region {
+    display: none !important;
+  }
+
+  .order-shell {
+    padding-block-start: 0;
+  }
+
+  .order-banner {
+    padding-block: 0 1rem;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}

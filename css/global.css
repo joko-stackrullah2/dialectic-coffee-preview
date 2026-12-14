@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Dialectic Coffee & Roastery — Global Typography, Layout & Surface Helpers
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: var(--gutter);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border: 1px solid var(--color-accent-inverse);
+}
+
+.skip-link:focus {
+  inset-block-start: var(--space-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container & Section Pacing */
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+
+.section--subtle {
+  background-color: var(--color-bg-subtle);
+}
+
+.section--dark {
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  --color-focus: var(--color-accent-inverse);
+  --color-selection-bg: var(--color-accent-inverse);
+  --color-selection-text: var(--obsidian-950);
+}
+
+.section--dark a:focus-visible,
+.section--dark button:focus-visible {
+  outline-color: var(--color-accent-inverse);
+}
+
+/* Editorial Typography Rules (3 body steps + hero H1) */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.item-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.prose {
+  font-size: var(--text-body);
+  line-height: 1.62;
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+  color: var(--color-text-secondary);
+}
+
+.section--dark .prose {
+  color: var(--color-text-inverse-muted);
+}
+
+.meta-text {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.section--dark .meta-text {
+  color: var(--color-text-inverse-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.accent-text {
+  color: var(--color-accent);
+}
+
+.section--dark .accent-text {
+  color: var(--color-accent-inverse);
+}
+
+/* Editorial Hairline Rule */
+.rule-top {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.section--dark .rule-top {
+  border-block-start-color: var(--color-border-inverse);
+}
+
+/* Media Frames (Zero CLS, Clean Outlines, Subtle Zoom) */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--obsidian-900);
+}
+
+.media-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  outline: 1px solid var(--image-outline-light);
+  outline-offset: -1px;
+  transition-property: transform;
+  transition-duration: 500ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.section--dark .media-frame img {
+  outline-color: var(--image-outline-dark);
+}
+
+.ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+.ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover .media-frame img,
+  .media-zoom:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Scroll Reveal (Progressive Enhancement — visible by default without JS) */
+.js-enabled [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition-property: opacity, transform;
+  transition-duration: 520ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.js-enabled [data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-enabled [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .media-frame img {
+    transition: none;
+  }
+
+  a:hover .media-frame img,
+  .media-zoom:hover img {
+    transform: none;
+  }
+}
