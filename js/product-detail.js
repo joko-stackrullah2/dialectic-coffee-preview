@@ -9,6 +9,9 @@
 import { formatIDR, resolveSitePath, STORE_CONFIG } from "./config.js";
 import {
   PRODUCTS,
+  getCategoryLabel,
+  formatAttributeName,
+  formatAttributeValue,
   getProductBySlug,
   getProductById,
   getVariationById,
@@ -50,10 +53,10 @@ function initProductDetail() {
     (id ? getProductById(id) : null) ||
     PRODUCTS[0];
 
-  document.title = `${product.name} | Dialectic Coffee & Roastery`;
+  document.title = `${product.name} | Dialectic Coffee & Roastery Malang`;
   if (breadcrumbNameEl) breadcrumbNameEl.textContent = product.name;
   if (breadcrumbCatEl) {
-    breadcrumbCatEl.textContent = product.category;
+    breadcrumbCatEl.textContent = getCategoryLabel(product.category);
     breadcrumbCatEl.href = `shop.html?category=${encodeURIComponent(product.category)}`;
   }
 
@@ -102,7 +105,7 @@ function initProductDetail() {
     const thumbsHtml =
       galleryImages.length > 1
         ? `
-          <div class="pdp-thumbs" role="group" aria-label="Product gallery thumbnails">
+          <div class="pdp-thumbs" role="group" aria-label="Galeri foto produk">
             ${galleryImages
               .map(
                 (img, idx) => `
@@ -111,7 +114,7 @@ function initProductDetail() {
                     type="button"
                     data-pdp-thumb="${idx}"
                     aria-pressed="${idx === 0 ? "true" : "false"}"
-                    aria-label="View product photo ${idx + 1}"
+                    aria-label="Lihat foto produk ${idx + 1}"
                   >
                     <img src="${resolveSitePath(img)}" alt="" width="88" height="88" loading="lazy">
                   </button>
@@ -127,11 +130,12 @@ function initProductDetail() {
           .map((attrName) => {
             const safeGroup = attrName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
             const options = product.attributes[attrName] || [];
+            const attrLabel = formatAttributeName(attrName);
             return `
               <fieldset class="attr-group" data-attr-group="${escapeHtml(attrName)}">
                 <div class="attr-group__header">
-                  <legend class="attr-group__legend">${escapeHtml(attrName)} <span aria-hidden="true">*</span></legend>
-                  <span class="attr-group__selected" data-attr-selected="${escapeHtml(attrName)}">Select ${escapeHtml(attrName)}</span>
+                  <legend class="attr-group__legend">${escapeHtml(attrLabel)} <span aria-hidden="true">*</span></legend>
+                  <span class="attr-group__selected" data-attr-selected="${escapeHtml(attrName)}">Pilih ${escapeHtml(attrLabel)}</span>
                 </div>
                 <div class="attr-options">
                   ${options
@@ -150,7 +154,7 @@ function initProductDetail() {
                             ${checked}
                           >
                           <label class="attr-option__label" for="${inputId}" data-attr-label="${escapeHtml(attrName)}::${escapeHtml(val)}">
-                            ${escapeHtml(val)}
+                            ${escapeHtml(formatAttributeValue(val))}
                           </label>
                         </div>
                       `;
@@ -182,8 +186,8 @@ function initProductDetail() {
 
         <div class="pdp-details">
           <div class="pdp-kicker-row">
-            <span class="pdp-category">${escapeHtml(product.category)}</span>
-            <span class="status-tag" data-pdp-stock-badge>Checking stock</span>
+            <span class="pdp-category">${escapeHtml(getCategoryLabel(product.category))}</span>
+            <span class="status-tag" data-pdp-stock-badge>Memeriksa stok</span>
           </div>
 
           <div>
@@ -197,7 +201,7 @@ function initProductDetail() {
 
           <div class="pdp-meta-strip tabular">
             <span>SKU: <strong data-pdp-sku>${escapeHtml(product.sku)}</strong></span>
-            <span>Availability: <strong data-pdp-stock-text>—</strong></span>
+            <span>Ketersediaan: <strong data-pdp-stock-text>—</strong></span>
           </div>
 
           <form class="pdp-form" data-pdp-form novalidate>
@@ -206,16 +210,16 @@ function initProductDetail() {
             ${
               variable
                 ? `
-                  <button class="pdp-clear-selection" type="button" data-pdp-clear hidden>Clear selected options</button>
+                  <button class="pdp-clear-selection" type="button" data-pdp-clear hidden>Hapus pilihan varian</button>
                   <div class="pdp-variation-feedback" data-pdp-feedback role="status" aria-live="polite"></div>
                 `
                 : `<div class="pdp-variation-feedback" data-pdp-feedback role="status" aria-live="polite" hidden></div>`
             }
 
             <div class="pdp-purchase-row">
-              <div class="qty-stepper" role="group" aria-label="Product quantity">
-                <button class="qty-stepper__btn" type="button" data-pdp-qty-dec aria-label="Decrease quantity">−</button>
-                <label class="visually-hidden" for="pdp-qty-input">Quantity</label>
+              <div class="qty-stepper" role="group" aria-label="Jumlah produk">
+                <button class="qty-stepper__btn" type="button" data-pdp-qty-dec aria-label="Kurangi jumlah">−</button>
+                <label class="visually-hidden" for="pdp-qty-input">Jumlah</label>
                 <input
                   id="pdp-qty-input"
                   class="qty-stepper__input tabular"
@@ -224,20 +228,20 @@ function initProductDetail() {
                   pattern="[0-9]*"
                   value="1"
                   data-pdp-qty-input
-                  aria-label="Quantity"
+                  aria-label="Jumlah"
                 >
-                <button class="qty-stepper__btn" type="button" data-pdp-qty-inc aria-label="Increase quantity">+</button>
+                <button class="qty-stepper__btn" type="button" data-pdp-qty-inc aria-label="Tambah jumlah">+</button>
               </div>
 
               <button class="btn btn--primary pdp-add-btn" type="submit" data-pdp-add-btn>
-                Add to Cart
+                Tambah ke Keranjang
               </button>
             </div>
           </form>
 
           ${
             STORE_CONFIG.demoMode && product.dataNote
-              ? `<p class="pdp-note-card" data-demo-only><strong>Demo Catalog Note:</strong> ${escapeHtml(product.dataNote)}</p>`
+              ? `<p class="pdp-note-card" data-demo-only><strong>Catatan Katalog Demo:</strong> ${escapeHtml(product.dataNote)}</p>`
               : ""
           }
         </div>
@@ -269,22 +273,22 @@ function initProductDetail() {
       priceBlock.innerHTML = `
         <span class="pdp-price tabular">${formatIDR(effPrice)}</span>
         ${onSale ? `<span class="pdp-price--regular tabular">${formatIDR(product.basePrice)}</span>` : ""}
-        ${onSale ? `<span class="status-tag status-tag--warning">Save ${formatIDR(product.basePrice - effPrice)}</span>` : ""}
+        ${onSale ? `<span class="status-tag status-tag--warning">Hemat ${formatIDR(product.basePrice - effPrice)}</span>` : ""}
       `;
       skuEl.textContent = product.sku;
       stockBadge.className = `status-tag status-tag--${stockMeta.tone}`;
       stockBadge.textContent = stockMeta.label;
-      stockText.textContent = currentStock > 0 ? `${currentStock} available` : "Out of stock";
+      stockText.textContent = currentStock > 0 ? `${currentStock} tersedia` : "Stok habis";
 
       if (currentStock <= 0) {
         canAdd = false;
-        addBtn.textContent = "Out of Stock";
+        addBtn.textContent = "Stok Habis";
         feedbackEl.hidden = false;
         feedbackEl.className = "pdp-variation-feedback is-error";
-        feedbackEl.textContent = "This item is currently out of stock and cannot be added to your bag.";
+        feedbackEl.textContent = "Produk ini sedang habis dan belum dapat ditambahkan ke keranjang.";
       } else {
         canAdd = true;
-        addBtn.textContent = `Add to Cart · ${formatIDR(effPrice * quantity)}`;
+        addBtn.textContent = `Tambah ke Keranjang · ${formatIDR(effPrice * quantity)}`;
         feedbackEl.hidden = true;
       }
     } else {
@@ -295,7 +299,9 @@ function initProductDetail() {
       attrNames.forEach((attrName) => {
         const selEl = rootEl.querySelector(`[data-attr-selected="${CSS.escape(attrName)}"]`);
         if (selEl) {
-          selEl.textContent = selectedAttrs[attrName] || `Select ${attrName}`;
+          selEl.textContent = selectedAttrs[attrName]
+            ? formatAttributeValue(selectedAttrs[attrName])
+            : `Pilih ${formatAttributeName(attrName)}`;
         }
 
         (product.attributes[attrName] || []).forEach((optVal) => {
@@ -324,26 +330,26 @@ function initProductDetail() {
         skuEl.textContent = product.sku;
         stockBadge.className = `status-tag status-tag--${totalMeta.tone}`;
         stockBadge.textContent = totalMeta.label;
-        stockText.textContent = "Select options to check stock";
+        stockText.textContent = "Pilih varian untuk cek stok";
 
         feedbackEl.className = "pdp-variation-feedback";
-        feedbackEl.textContent = `Please select ${missingAttrs.join(" and ")} to view exact price and availability.`;
+        feedbackEl.textContent = `Silakan pilih ${missingAttrs.map(formatAttributeName).join(" dan ")} untuk melihat harga pasti dan ketersediaan stok.`;
         canAdd = false;
         currentStock = 0;
-        addBtn.textContent = "Select Options to Add";
+        addBtn.textContent = "Pilih Varian Terlebih Dahulu";
       } else if (!matched || matched.stock <= 0) {
         const effPrice = matched ? getEffectivePrice(matched) : getProductPriceSummary(product).min;
         priceBlock.innerHTML = `<span class="pdp-price tabular">${formatIDR(effPrice)}</span>`;
         skuEl.textContent = matched?.sku || product.sku;
         stockBadge.className = "status-tag status-tag--danger";
-        stockBadge.textContent = "Out of Stock";
-        stockText.textContent = "0 available";
+        stockBadge.textContent = "Stok Habis";
+        stockText.textContent = "0 tersedia";
 
         feedbackEl.className = "pdp-variation-feedback is-error";
-        feedbackEl.textContent = `${formatAttributesLabel(selectedAttrs)} is currently out of stock. Please choose another size or grind option.`;
+        feedbackEl.textContent = `Varian ${formatAttributesLabel(selectedAttrs)} sedang habis. Silakan pilih kombinasi lain.`;
         canAdd = false;
         currentStock = 0;
-        addBtn.textContent = "Combination Unavailable";
+        addBtn.textContent = "Kombinasi Tidak Tersedia";
       } else {
         currentStock = matched.stock;
         const stockMeta = getStockMeta(currentStock);
@@ -355,18 +361,18 @@ function initProductDetail() {
         priceBlock.innerHTML = `
           <span class="pdp-price tabular">${formatIDR(effPrice)}</span>
           ${onSale ? `<span class="pdp-price--regular tabular">${formatIDR(matched.price)}</span>` : ""}
-          ${onSale ? `<span class="status-tag status-tag--warning">Save ${formatIDR(matched.price - effPrice)}</span>` : ""}
+          ${onSale ? `<span class="status-tag status-tag--warning">Hemat ${formatIDR(matched.price - effPrice)}</span>` : ""}
         `;
         skuEl.textContent = matched.sku;
         stockBadge.className = `status-tag status-tag--${stockMeta.tone}`;
         stockBadge.textContent = stockMeta.label;
-        stockText.textContent = `${currentStock} available`;
+        stockText.textContent = `${currentStock} tersedia`;
 
         feedbackEl.className = "pdp-variation-feedback is-ready";
-        feedbackEl.textContent = `Selected: ${formatAttributesLabel(matched.attributes)} (${currentStock} in stock).`;
+        feedbackEl.textContent = `Dipilih: ${formatAttributesLabel(matched.attributes)} (${currentStock} stok tersedia).`;
 
         canAdd = true;
-        addBtn.textContent = `Add to Cart · ${formatIDR(effPrice * quantity)}`;
+        addBtn.textContent = `Tambah ke Keranjang · ${formatIDR(effPrice * quantity)}`;
 
         // Keep URL synchronized with selected variation
         const url = new URL(window.location.href);
@@ -399,14 +405,14 @@ function initProductDetail() {
         const href = `product.html?slug=${encodeURIComponent(item.slug)}`;
         return `
           <article class="related-card">
-            <a href="${href}" aria-label="View ${escapeHtml(item.name)}">
+            <a href="${href}" aria-label="Lihat ${escapeHtml(item.name)}">
               <div class="media-frame ratio-4-5">
                 <img src="${resolveSitePath(item.image)}" alt="${escapeHtml(item.name)}" width="864" height="1152" loading="lazy">
               </div>
             </a>
-            <span class="meta-text">${escapeHtml(item.category)}</span>
+            <span class="meta-text">${escapeHtml(getCategoryLabel(item.category))}</span>
             <h3 class="related-card__title"><a href="${href}">${escapeHtml(item.name)}</a></h3>
-            <p class="related-card__price tabular">${info.hasRange ? "From " : ""}${formatIDR(info.min)}</p>
+            <p class="related-card__price tabular">${info.hasRange ? "Mulai " : ""}${formatIDR(info.min)}</p>
           </article>
         `;
       })
@@ -462,7 +468,7 @@ function initProductDetail() {
       } else if (maxStock > 0) {
         showNotification({
           type: "warning",
-          message: `Only ${maxStock} available for this option.`,
+          message: `Hanya tersisa ${maxStock} stok untuk varian ini.`,
         });
       }
     }
@@ -489,7 +495,7 @@ function initProductDetail() {
         quantity = maxStock;
         showNotification({
           type: "warning",
-          message: `Quantity adjusted to available stock (${maxStock}).`,
+          message: `Jumlah disesuaikan dengan stok tersedia (${maxStock}).`,
         });
       } else {
         quantity = parsed;
@@ -510,8 +516,8 @@ function initProductDetail() {
         if (missing.length > 0) {
           showNotification({
             type: "error",
-            title: "Select required options",
-            message: `Please select ${missing.join(" and ")} before adding to cart.`,
+            title: "Pilih varian wajib",
+            message: `Silakan pilih ${missing.map(formatAttributeName).join(" dan ")} sebelum menambahkan ke keranjang.`,
           });
           return;
         }
@@ -519,8 +525,8 @@ function initProductDetail() {
         if (!matched || matched.stock <= 0) {
           showNotification({
             type: "error",
-            title: "Option unavailable",
-            message: "This variation is out of stock. Please select another combination.",
+            title: "Varian tidak tersedia",
+            message: "Varian ini sedang habis. Silakan pilih kombinasi lainnya.",
           });
           return;
         }
@@ -536,7 +542,7 @@ function initProductDetail() {
       if (!result.ok) {
         showNotification({
           type: "error",
-          title: "Cannot add to bag",
+          title: "Tidak dapat menambahkan ke keranjang",
           message: result.error,
         });
         return;
@@ -545,8 +551,8 @@ function initProductDetail() {
       const attrsSummary = variable ? ` (${formatAttributesLabel(selectedAttrs)})` : "";
       showNotification({
         type: result.warning ? "warning" : "success",
-        title: "Added to bag",
-        message: result.warning || `${result.addedQty} × ${product.name}${attrsSummary} added to your bag.`,
+        title: "Ditambahkan ke keranjang",
+        message: result.warning || `${result.addedQty} × ${product.name}${attrsSummary} berhasil ditambahkan ke keranjang belanja.`,
       });
       openCartDrawer();
     });

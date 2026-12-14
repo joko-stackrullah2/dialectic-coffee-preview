@@ -31,10 +31,10 @@ function createDrawerMarkup() {
     <div class="cart-drawer__shell">
       <div class="cart-drawer__header">
         <div>
-          <h2 id="cart-drawer-title" class="cart-drawer__title">Your Bag</h2>
-          <p class="cart-drawer__subtitle tabular" data-drawer-count-text>0 items</p>
+          <h2 id="cart-drawer-title" class="cart-drawer__title">Keranjang Anda</h2>
+          <p class="cart-drawer__subtitle tabular" data-drawer-count-text>0 item</p>
         </div>
-        <button class="cart-drawer__close" type="button" data-cart-drawer-close aria-label="Close shopping bag">
+        <button class="cart-drawer__close" type="button" data-cart-drawer-close aria-label="Tutup keranjang belanja">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
           </svg>
@@ -43,7 +43,7 @@ function createDrawerMarkup() {
 
       ${
         STORE_CONFIG.demoMode
-          ? `<div class="cart-drawer__demo-note">Demo Storefront · Local cart &amp; simulated checkout</div>`
+          ? `<div class="cart-drawer__demo-note">Toko Demo · Keranjang lokal &amp; simulasi checkout</div>`
           : ""
       }
 
@@ -56,17 +56,17 @@ function createDrawerMarkup() {
             <strong class="tabular" data-drawer-subtotal>Rp 0</strong>
           </div>
           <div class="cart-drawer__row cart-drawer__row--discount" data-drawer-discount-row hidden>
-            <span data-drawer-coupon-label>Discount</span>
+            <span data-drawer-coupon-label>Diskon</span>
             <strong class="tabular" data-drawer-discount>−Rp 0</strong>
           </div>
-          <p class="cart-drawer__note">Pickup fee, delivery estimate &amp; demo payment selected at checkout.</p>
+          <p class="cart-drawer__note">Opsi pengambilan, estimasi ongkir &amp; pembayaran demo dipilih saat checkout.</p>
         </div>
         <div class="cart-drawer__actions">
           <a class="btn btn--primary cart-drawer__cta" href="${resolveSitePath("pages/checkout.html")}">
-            Proceed to Checkout
+            Lanjut ke Checkout
           </a>
           <a class="btn btn--outline cart-drawer__cta" href="${resolveSitePath("pages/cart.html")}">
-            View Full Cart
+            Lihat Keranjang Lengkap
           </a>
         </div>
       </div>
@@ -88,15 +88,15 @@ function renderDrawer(cart) {
   const couponLabelEl = dialogEl.querySelector("[data-drawer-coupon-label]");
   const discountEl = dialogEl.querySelector("[data-drawer-discount]");
 
-  countTextEl.textContent = `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}`;
+  countTextEl.textContent = `${cart.itemCount} item`;
 
   if (cart.items.length === 0) {
     footerEl.hidden = true;
     bodyEl.innerHTML = `
       <div class="cart-drawer__empty">
-        <p class="cart-drawer__empty-title">Your bag is currently empty.</p>
-        <p class="meta-text">Explore fresh Malang single-origin coffee beans, manual brews, and signature iced coffee.</p>
-        <a class="btn btn--primary" href="${resolveSitePath("pages/shop.html")}">Browse Online Shop</a>
+        <p class="cart-drawer__empty-title">Keranjang belanja Anda masih kosong.</p>
+        <p class="meta-text">Jelajahi biji kopi single origin segar dari Malang, manual brew, dan signature es kopi kami.</p>
+        <a class="btn btn--primary" href="${resolveSitePath("pages/shop.html")}">Jelajahi Toko Online</a>
       </div>
     `;
     return;
@@ -109,7 +109,7 @@ function renderDrawer(cart) {
   if (totals.discount > 0 && totals.coupon) {
     discountRowEl.hidden = false;
     discountRowEl.style.removeProperty("display");
-    couponLabelEl.textContent = `Coupon (${totals.coupon.code})`;
+    couponLabelEl.textContent = `Kupon (${totals.coupon.code})`;
     discountEl.textContent = formatIDR(-totals.discount);
   } else {
     discountRowEl.hidden = true;
@@ -128,7 +128,7 @@ function renderDrawer(cart) {
     }`;
 
     li.innerHTML = `
-      <a class="drawer-item__media" href="${productHref}" aria-label="View ${escapeHtml(line.name)}">
+      <a class="drawer-item__media" href="${productHref}" aria-label="Lihat ${escapeHtml(line.name)}">
         <img src="${resolveSitePath(line.image)}" alt="${escapeHtml(line.name)}" width="72" height="90" decoding="sync">
       </a>
       <div class="drawer-item__info">
@@ -138,19 +138,19 @@ function renderDrawer(cart) {
             class="drawer-item__remove"
             type="button"
             data-drawer-remove="${escapeHtml(line.key)}"
-            aria-label="Remove ${escapeHtml(line.name)} from bag"
+            aria-label="Hapus ${escapeHtml(line.name)} dari keranjang"
           >
-            Remove
+            Hapus
           </button>
         </div>
         ${attrsText ? `<p class="drawer-item__attrs">${escapeHtml(attrsText)}</p>` : ""}
         <div class="drawer-item__bottom">
-          <div class="qty-stepper qty-stepper--compact" role="group" aria-label="Quantity for ${escapeHtml(line.name)}">
+          <div class="qty-stepper qty-stepper--compact" role="group" aria-label="Jumlah untuk ${escapeHtml(line.name)}">
             <button
               class="qty-stepper__btn"
               type="button"
               data-drawer-qty-dec="${escapeHtml(line.key)}"
-              aria-label="Decrease quantity of ${escapeHtml(line.name)}"
+              aria-label="Kurangi jumlah ${escapeHtml(line.name)}"
             >−</button>
             <span class="qty-stepper__value tabular" aria-live="polite">${line.quantity}</span>
             <button
@@ -158,7 +158,7 @@ function renderDrawer(cart) {
               type="button"
               data-drawer-qty-inc="${escapeHtml(line.key)}"
               ${line.quantity >= line.maxStock ? "disabled" : ""}
-              aria-label="Increase quantity of ${escapeHtml(line.name)}"
+              aria-label="Tambah jumlah ${escapeHtml(line.name)}"
             >+</button>
           </div>
           <span class="drawer-item__price tabular">${formatIDR(line.lineSubtotal)}</span>
@@ -197,7 +197,7 @@ export function syncCartBadges(cart = getCart()) {
   document.querySelectorAll("[data-cart-trigger]").forEach((btn) => {
     btn.setAttribute(
       "aria-label",
-      `Open shopping bag (${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"})`
+      `Buka keranjang belanja (${cart.itemCount} item)`
     );
   });
 }
@@ -240,7 +240,7 @@ export function initCartDrawer() {
         if (result.removed) {
           showNotification({
             type: "info",
-            message: `${line.name} removed from your bag.`,
+            message: `${line.name} dihapus dari keranjang belanja.`,
           });
         }
         return;
@@ -266,7 +266,7 @@ export function initCartDrawer() {
         if (line) {
           showNotification({
             type: "info",
-            message: `${line.name} removed from your bag.`,
+            message: `${line.name} dihapus dari keranjang belanja.`,
           });
         }
       }

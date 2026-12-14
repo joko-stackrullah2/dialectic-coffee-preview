@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F7F5F0">
-  <title>Checkout | Dialectic Coffee &amp; Roastery Malang</title>
-  <meta name="description" content="Complete your Dialectic Coffee &amp; Roastery demo checkout: choose Store Pickup or Local Delivery, validate billing details, and test simulated payment flows.">
+  <title>Checkout Pesanan | Dialectic Coffee &amp; Roastery Malang</title>
+  <meta name="description" content="Selesaikan simulasi checkout Dialectic Coffee Malang: pilih Ambil di Toko atau Pengiriman Lokal, isi data pemesan, dan uji alur pembayaran demo.">
+  <meta property="og:title" content="Checkout Pesanan | Dialectic Coffee &amp; Roastery Malang">
+  <meta property="og:description" content="Simulasi checkout dan pembayaran interaktif Dialectic Coffee &amp; Roastery Malang untuk pengambilan di toko maupun pengiriman lokal.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/dialectic-crest.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +23,11 @@
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand-lockup" href="../index.html" aria-label="Dialectic Coffee and Roastery Home">
+      <a class="brand-lockup" href="../index.html" aria-label="Beranda Dialectic Coffee &amp; Roastery">
         <img class="brand-lockup__mark" src="../assets/icons/dialectic-crest.svg" alt="" width="36" height="36">
         <span class="brand-lockup__text">
           <span class="brand-lockup__name" translate="no">Dialectic</span>
@@ -31,36 +35,36 @@
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Navigasi utama">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="../index.html">Home</a></li>
-          <li><a class="site-nav__link" href="shop.html">Shop</a></li>
-          <li><a class="site-nav__link" href="coffee.html">Coffee &amp; Roastery</a></li>
+          <li><a class="site-nav__link" href="../index.html">Beranda</a></li>
+          <li><a class="site-nav__link" href="shop.html">Belanja</a></li>
+          <li><a class="site-nav__link" href="coffee.html">Kopi &amp; Roastery</a></li>
           <li><a class="site-nav__link" href="menu.html">Menu</a></li>
-          <li><a class="site-nav__link" href="story.html">Our Story</a></li>
-          <li><a class="site-nav__link" href="locations.html">Visit Us</a></li>
+          <li><a class="site-nav__link" href="story.html">Cerita Kami</a></li>
+          <li><a class="site-nav__link" href="locations.html">Lokasi</a></li>
         </ul>
         <div class="site-nav__actions">
-          <button class="cart-trigger" type="button" data-cart-trigger aria-label="Open shopping bag (0 items)">
+          <button class="cart-trigger" type="button" data-cart-trigger aria-label="Buka keranjang belanja (0 item)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 8h12l-1 12H7L6 8Z"/>
               <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
             </svg>
             <span class="cart-trigger__count is-empty" data-cart-count>0</span>
           </button>
-          <a class="btn btn--outline btn--header" href="cart.html">Back to Cart</a>
+          <a class="btn btn--outline btn--header" href="cart.html">Ke Keranjang</a>
         </div>
       </nav>
 
       <div class="site-header__mobile-actions">
-        <button class="cart-trigger" type="button" data-cart-trigger aria-label="Open shopping bag (0 items)">
+        <button class="cart-trigger" type="button" data-cart-trigger aria-label="Buka keranjang belanja (0 item)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 8h12l-1 12H7L6 8Z"/>
             <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
           </svg>
           <span class="cart-trigger__count is-empty" data-cart-count>0</span>
         </button>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Buka menu navigasi">
           <span>Menu</span>
           <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
@@ -69,7 +73,7 @@
   </header>
 
   <div class="drawer-backdrop" data-drawer-backdrop></div>
-  <aside id="mobile-nav-drawer" class="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+  <aside id="mobile-nav-drawer" class="nav-drawer" data-nav-drawer role="dialog" aria-modal="true" aria-label="Navigasi situs" aria-hidden="true" inert>
     <div>
       <div class="nav-drawer__top">
         <span class="brand-lockup">
@@ -79,54 +83,54 @@
             <span class="brand-lockup__sub">Coffee &amp; Roastery</span>
           </span>
         </span>
-        <button class="nav-drawer__close" type="button" data-nav-close aria-label="Close navigation menu">
+        <button class="nav-drawer__close" type="button" data-nav-close aria-label="Tutup menu navigasi">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
           </svg>
         </button>
       </div>
-      <nav aria-label="Mobile navigation">
+      <nav aria-label="Navigasi seluler">
         <ul class="nav-drawer__links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
-          <li><a href="coffee.html">Coffee &amp; Roastery</a></li>
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="shop.html">Belanja</a></li>
+          <li><a href="coffee.html">Kopi &amp; Roastery</a></li>
           <li><a href="menu.html">Menu</a></li>
-          <li><a href="story.html">Our Story</a></li>
-          <li><a href="locations.html">Visit Us</a></li>
+          <li><a href="story.html">Cerita Kami</a></li>
+          <li><a href="locations.html">Lokasi</a></li>
         </ul>
       </nav>
     </div>
     <div class="nav-drawer__foot">
-      <a class="btn btn--accent" href="cart.html">Return to Cart</a>
-      <p class="nav-drawer__meta tabular">Karangploso · 16.30 to 24.00 WIB · 0895-2426-0970</p>
+      <a class="btn btn--accent" href="cart.html">Kembali ke Keranjang</a>
+      <p class="nav-drawer__meta tabular">Karangploso · 16.30–24.00 WIB · 0895-2426-0970</p>
     </div>
   </aside>
 
   <main id="main-content" class="checkout-shell">
     <div class="demo-strip" data-demo-only role="note">
       <div class="container demo-strip__inner">
-        <p><strong>Simulated Checkout &amp; Payment Prototype:</strong> No real payment gateway or banking details are used. Do not enter sensitive real payment credentials.</p>
-        <a class="demo-strip__link" href="cart.html">Back to Cart</a>
+        <p><strong>Prototipe Simulasi Checkout &amp; Pembayaran:</strong> Tidak terhubung dengan payment gateway atau rekening bank asli. Jangan masukkan data pembayaran sensitif Anda.</p>
+        <a class="demo-strip__link" href="cart.html">Kembali ke Keranjang</a>
       </div>
     </div>
 
     <section class="checkout-banner" aria-labelledby="checkout-page-title">
       <div class="container">
-        <nav class="store-progress" aria-label="Checkout progress">
-          <a class="store-progress__step is-done" href="cart.html">1. Shopping Bag</a>
+        <nav class="store-progress" aria-label="Tahapan checkout">
+          <a class="store-progress__step is-done" href="cart.html">1. Keranjang Belanja</a>
           <span class="store-progress__sep" aria-hidden="true">/</span>
-          <span class="store-progress__step" aria-current="step">2. Checkout &amp; Payment</span>
+          <span class="store-progress__step" aria-current="step">2. Checkout &amp; Pembayaran</span>
           <span class="store-progress__sep" aria-hidden="true">/</span>
-          <span class="store-progress__step">3. Order Confirmation</span>
+          <span class="store-progress__step">3. Konfirmasi Pesanan</span>
         </nav>
         <h1 id="checkout-page-title" class="hero-title">Checkout.</h1>
       </div>
     </section>
 
-    <section class="checkout-main" aria-label="Checkout form and order summary">
+    <section class="checkout-main" aria-label="Formulir checkout dan ringkasan pesanan">
       <div class="container" data-checkout-root>
         <noscript>
-          <p class="prose">Enable JavaScript to complete the interactive demonstration checkout.</p>
+          <p class="prose">Aktifkan JavaScript untuk menyelesaikan simulasi checkout interaktif.</p>
         </noscript>
       </div>
     </section>
@@ -144,30 +148,30 @@
             </span>
           </a>
           <p class="footer-address">
-            Independent specialty coffee roastery and café in Malang, East Java. Roasting Mount Arjuno, Panderman, and Gunung Kawi harvests for the bar and home brewers.
+            Specialty coffee roastery dan kedai kopi independen di Malang, Jawa Timur. Menyangrai panen Gunung Arjuno, Panderman, dan Gunung Kawi untuk meja bar dan penikmat seduhan rumah.
           </p>
         </div>
         <div class="footer-col">
-          <h2 class="footer-col__title">Store &amp; Explore</h2>
+          <h2 class="footer-col__title">Toko &amp; Jelajahi</h2>
           <ul class="footer-list">
-            <li><a href="shop.html">Online Shop</a></li>
-            <li><a href="cart.html">Shopping Bag</a></li>
-            <li><a href="coffee.html">Coffee &amp; Roastery</a></li>
-            <li><a href="menu.html">Full Café Menu</a></li>
-            <li><a href="story.html">Our Story</a></li>
+            <li><a href="shop.html">Toko Online</a></li>
+            <li><a href="cart.html">Keranjang Belanja</a></li>
+            <li><a href="coffee.html">Kopi &amp; Roastery</a></li>
+            <li><a href="menu.html">Menu Kafe Lengkap</a></li>
+            <li><a href="story.html">Cerita Kami</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h2 class="footer-col__title">Visit &amp; Order</h2>
+          <h2 class="footer-col__title">Kunjungi &amp; Pesan</h2>
           <ul class="footer-list">
-            <li><a href="locations.html">Locations &amp; Hours</a></li>
+            <li><a href="locations.html">Lokasi &amp; Jam Buka</a></li>
             <li><a href="https://share.google/WCXDDZ19Tt8TYawcn" target="_blank" rel="noopener noreferrer">Google Maps (Karangploso)</a></li>
-            <li><a href="https://gofood.co.id/malang/restaurant/dialectic-caf-dinoyo-290f9297-e262-4bbb-82da-34d819224993" target="_blank" rel="noopener noreferrer">Order on GoFood (Dinoyo)</a></li>
-            <li><a class="tabular" href="tel:+6289524260970">Phone: 0895-2426-0970</a></li>
+            <li><a href="https://gofood.co.id/malang/restaurant/dialectic-caf-dinoyo-290f9297-e262-4bbb-82da-34d819224993" target="_blank" rel="noopener noreferrer">Pesan di GoFood (Dinoyo)</a></li>
+            <li><a class="tabular" href="tel:+6289524260970">Telepon: 0895-2426-0970</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h2 class="footer-col__title">Official Channels</h2>
+          <h2 class="footer-col__title">Kanal Resmi</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/dialecticcafe/" target="_blank" rel="noopener noreferrer">Instagram · @dialecticcafe</a></li>
             <li><a href="https://www.instagram.com/dialecticroastery/" target="_blank" rel="noopener noreferrer">Instagram · @dialecticroastery</a></li>
@@ -178,13 +182,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Dialectic Coffee &amp; Roastery, Malang. Interactive e-commerce proposal.</p>
-        <p>Crafted with pure HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        <p>&copy; 2026 Dialectic Coffee &amp; Roastery, Malang. Proposal e-commerce interaktif.</p>
+        <p>Dibangun dengan HTML5, CSS3 &amp; Vanilla JavaScript murni.</p>
       </div>
     </div>
   </footer>
 
-  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Kembali ke atas">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="18 15 12 9 6 15"/>
     </svg>

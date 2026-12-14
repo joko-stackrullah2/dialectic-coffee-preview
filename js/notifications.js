@@ -14,7 +14,7 @@ function ensureToastRegion() {
     regionEl = document.createElement("div");
     regionEl.className = "toast-region";
     regionEl.setAttribute("role", "region");
-    regionEl.setAttribute("aria-label", "Notifications");
+    regionEl.setAttribute("aria-label", "Notifikasi");
     document.body.appendChild(regionEl);
   }
 
@@ -82,7 +82,7 @@ export function showNotification({ message, title = "", type = "info", duration 
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.className = "toast__close";
-  closeBtn.setAttribute("aria-label", "Dismiss notification");
+  closeBtn.setAttribute("aria-label", "Tutup notifikasi");
   closeBtn.innerHTML =
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
 

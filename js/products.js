@@ -1,32 +1,58 @@
 /**
- * Dialectic Coffee & Roastery — Centralized Product Catalog
+ * Dialectic Coffee & Roastery — Katalog Produk Terpusat
  *
- * Single source of truth for all Shop listings, Product Detail pages,
- * Variations, Stock tracking, and Cart validation.
+ * Sumber kebenaran tunggal untuk daftar Toko Online, halaman Detail Produk,
+ * Varian, pelacakan Stok, dan validasi Keranjang.
  *
- * Transparency note:
- * - Product names, Malang highland origins (Arjuno, Gunung Kawi, Sindoro-Sumbing),
- *   and baseline 200g / beverage IDR prices trace directly to verified Dialectic
- *   sources documented in CONTENT-SOURCES.md.
- * - Multi-size variations (100g / 500g / Large), grind matrices, sale promotions,
- *   stock quantities, and sample gear are editable DEMO fixtures so the client
- *   can test a full WooCommerce-like storefront and easily replace them later.
+ * Catatan transparansi:
+ * - Nama produk, origin dataran tinggi Malang (Arjuno, Gunung Kawi, Sindoro-Sumbing),
+ *   dan harga dasar 200g / minuman mengacu langsung pada sumber terverifikasi Dialectic.
+ * - Varian multi-ukuran (100g / 500g / Besar), matriks gilingan, promo diskon,
+ *   jumlah stok, dan alat seduh adalah data DEMO yang mudah disesuaikan.
  */
 
 import { STORE_CONFIG } from "./config.js";
 
 export const PRODUCT_CATEGORIES = [
-  { id: "all", label: "All Products" },
-  { id: "Coffee Beans", label: "Coffee Beans" },
+  { id: "all", label: "Semua Produk" },
+  { id: "Coffee Beans", label: "Biji Kopi" },
   { id: "Manual Brew", label: "Manual Brew" },
-  { id: "Espresso-Based", label: "Espresso-Based" },
-  { id: "Signature Coffee", label: "Signature Coffee" },
-  { id: "Non-Coffee", label: "Non-Coffee" },
-  { id: "Coffee Gear", label: "Coffee Gear" },
+  { id: "Espresso-Based", label: "Espresso Based" },
+  { id: "Signature Coffee", label: "Signature Kopi" },
+  { id: "Non-Coffee", label: "Non-Kopi" },
+  { id: "Coffee Gear", label: "Alat Seduh" },
 ];
 
+const ATTRIBUTE_NAME_LABELS = {
+  Size: "Ukuran",
+  "Grind Type": "Tingkat Gilingan",
+  "Ice Option": "Penyajian",
+};
+
+const ATTRIBUTE_VALUE_LABELS = {
+  "Whole Bean": "Biji Utuh",
+  Regular: "Reguler",
+  Large: "Besar",
+  Hot: "Panas",
+  Iced: "Dingin (Es)",
+  "Less Ice": "Sedikit Es",
+};
+
+export function getCategoryLabel(categoryId) {
+  const found = PRODUCT_CATEGORIES.find((c) => c.id === categoryId);
+  return found ? found.label : String(categoryId || "");
+}
+
+export function formatAttributeName(attrKey) {
+  return ATTRIBUTE_NAME_LABELS[attrKey] || String(attrKey || "");
+}
+
+export function formatAttributeValue(attrVal) {
+  return ATTRIBUTE_VALUE_LABELS[attrVal] || String(attrVal || "");
+}
+
 /**
- * Helper to generate full Size x Grind variations for roasted bean lots cleanly.
+ * Helper untuk membentuk kombinasi varian Ukuran x Tingkat Gilingan biji sangrai.
  */
 function buildBeanVariations({ idPrefix, skuPrefix, pricesBySize, saleBySize = {}, stockMatrix }) {
   const sizes = Object.keys(pricesBySize);
@@ -60,7 +86,7 @@ function buildBeanVariations({ idPrefix, skuPrefix, pricesBySize, saleBySize = {
 }
 
 /**
- * Helper to generate Size x Ice Option variations for café drinks.
+ * Helper untuk membentuk kombinasi varian Ukuran x Penyajian minuman kafe.
  */
 function buildDrinkVariations({ idPrefix, skuPrefix, sizes, iceOptions, priceFn, saleFn = () => null, stockMatrix = {} }) {
   const variations = [];
@@ -91,16 +117,16 @@ function buildDrinkVariations({ idPrefix, skuPrefix, sizes, iceOptions, priceFn,
 
 export const PRODUCTS = [
   // =========================================================================
-  // 1. COFFEE BEANS (Verified Dialectic Roastery Lots + Editable Demo Sizes)
+  // 1. BIJI KOPI (Origin Terverifikasi Dialectic Roastery + Ukuran Demo)
   // =========================================================================
   {
     id: "coffee-001",
     slug: "arabika-malang-arjuna-full-wash",
     name: "Arabika Malang Arjuna (Full Wash)",
     category: "Coffee Beans",
-    subtitle: "Malang Highland · 1200 masl · Small-batch roasted in Karangploso",
+    subtitle: "Dataran Tinggi Malang · 1200 mdpl · Sangrai small-batch di Karangploso",
     description:
-      "Dialectic Roastery's flagship Mount Arjuno Arabica processed Full Wash at 1200 masl and roasted in small batches at Rest Area Karangploso. Choose your preferred bag weight and grind profile for espresso, filter pour-over, or home immersion.",
+      "Biji kopi andalan Dialectic Roastery dari lereng Gunung Arjuno yang diproses Full Wash pada ketinggian 1200 mdpl dan disangrai small-batch di Rest Area Karangploso. Pilih berat kemasan serta tingkat gilingan untuk espresso, filter pour-over, atau seduhan rumahan.",
     image: "assets/images/beans-pouch.webp",
     gallery: [
       "assets/images/beans-pouch.webp",
@@ -114,7 +140,7 @@ export const PRODUCTS = [
     featured: true,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "200g baseline price (Rp 53.000) traces to Dialectic's catalog; 100g, 500g, grind matrix & stock counts are editable demo fixtures.",
+    dataNote: "Harga acuan 200g (Rp 53.000) mengacu pada katalog Dialectic; kemasan 100g, 500g, matriks gilingan & jumlah stok adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["100g", "200g", "500g"],
       "Grind Type": ["Whole Bean", "Espresso", "Filter", "Moka Pot"],
@@ -134,8 +160,8 @@ export const PRODUCTS = [
         "200g|Moka Pot": 5,
         "500g|Whole Bean": 7,
         "500g|Espresso": 4,
-        "500g|Filter": 2, // Low stock demo combination
-        "500g|Moka Pot": 0, // Out-of-stock demo combination for variation testing
+        "500g|Filter": 2, // Demo kombinasi stok menipis
+        "500g|Moka Pot": 0, // Demo kombinasi stok habis untuk uji varian
       },
     }),
   },
@@ -144,9 +170,9 @@ export const PRODUCTS = [
     slug: "arabika-gunung-kawi-honey-banana",
     name: "Arabika Gunung Kawi (Honey Banana)",
     category: "Coffee Beans",
-    subtitle: "Post-Harvest Malang Lot · Dialectic Pasca Panen Release",
+    subtitle: "Lot Pascapanen Malang · Rilisan Dialectic Pasca Panen",
     description:
-      "Post-harvest honey-processed Arabica from the slopes of Gunung Kawi handled directly by Dialectic Roastery. Offered in demo storefront packaging across three weights with custom grind options.",
+      "Kopi Arabika proses honey dari lereng Gunung Kawi yang diolah langsung di tahap pascapanen oleh Dialectic Roastery. Tersedia dalam tiga pilihan berat kemasan demo dengan opsi gilingan sesuai alat seduh Anda.",
     image: "assets/images/highland-drying.webp",
     gallery: [
       "assets/images/highland-drying.webp",
@@ -160,7 +186,7 @@ export const PRODUCTS = [
     featured: true,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Origin & Honey Banana process verified on @dialecticroastery; prices, promotional discount & stock are editable demo fixtures.",
+    dataNote: "Origin & proses Honey Banana terverifikasi di @dialecticroastery; harga, potongan promo & stok adalah data simulasi demo yang dapat diubah.",
     attributes: {
       Size: ["100g", "200g", "500g"],
       "Grind Type": ["Whole Bean", "Espresso", "Filter", "Moka Pot"],
@@ -191,9 +217,9 @@ export const PRODUCTS = [
     slug: "robusta-arjuna-malang",
     name: "Robusta Arjuna Malang",
     category: "Coffee Beans",
-    subtitle: "East Java Mountain Robusta · Everyday Espresso & Tubruk Base",
+    subtitle: "Robusta Pegunungan Jawa Timur · Basis Espresso & Kopi Tubruk",
     description:
-      "Full-bodied Mount Arjuno Robusta roasted fresh in Karangploso for traditional Kopi Tubruk, milk-based Es Kopi Susu, and bold Moka Pot extractions at home.",
+      "Biji kopi Robusta Gunung Arjuno berkarakter tegas dan ber-body tebal, disangrai segar di Karangploso untuk Kopi Tubruk klasik, Es Kopi Susu, dan ekstraksi Moka Pot di rumah.",
     image: "assets/images/roastery-drums.webp",
     gallery: [
       "assets/images/roastery-drums.webp",
@@ -206,7 +232,7 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "200g baseline price (Rp 40.000) traces to Dialectic's catalog; 100g, 500g & stock are editable demo fixtures.",
+    dataNote: "Harga acuan 200g (Rp 40.000) mengacu pada katalog Dialectic; kemasan 100g, 500g & stok adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["100g", "200g", "500g"],
       "Grind Type": ["Whole Bean", "Espresso", "Filter", "Moka Pot"],
@@ -236,9 +262,9 @@ export const PRODUCTS = [
     slug: "arabika-sindoro-sumbing-temanggung",
     name: "Arabika Sindoro-Sumbing Temanggung",
     category: "Coffee Beans",
-    subtitle: "Central Java Highland Single Origin · Filter & Espresso",
+    subtitle: "Single Origin Dataran Tinggi Jawa Tengah · Filter & Espresso",
     description:
-      "Nusantara single-origin Arabica sourced from the Sindoro-Sumbing corridor in Temanggung and roasted by Dialectic for clean pour-overs and balanced milk drinks.",
+      "Biji kopi Arabika single origin Nusantara dari lereng Sindoro-Sumbing, Temanggung, yang disangrai oleh Dialectic untuk hasil seduhan pour-over bersih dan minuman kopi susu yang seimbang.",
     image: "assets/images/beans-pouch.webp",
     gallery: [
       "assets/images/beans-pouch.webp",
@@ -251,7 +277,7 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "200g baseline price (Rp 55.000) traces to Dialectic's catalog; 100g, 500g & stock are editable demo fixtures.",
+    dataNote: "Harga acuan 200g (Rp 55.000) mengacu pada katalog Dialectic; kemasan 100g, 500g & stok adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["100g", "200g", "500g"],
       "Grind Type": ["Whole Bean", "Espresso", "Filter", "Moka Pot"],
@@ -278,16 +304,16 @@ export const PRODUCTS = [
   },
 
   // =========================================================================
-  // 2. MANUAL BREW (Verified Bar Offerings)
+  // 2. MANUAL BREW (Sajian Bar Terverifikasi)
   // =========================================================================
   {
     id: "brew-001",
     slug: "single-origin-v60-pour-over",
     name: "Single Origin V60 Pour-Over",
     category: "Manual Brew",
-    subtitle: "Hand-Poured Filter · Rotating Malang & Nusantara Lots",
+    subtitle: "Seduhan Filter Manual · Rotasi Panen Malang & Nusantara",
     description:
-      "Poured to order using Dialectic's rotating single-origin Arabica harvests (Arjuno, Panderman, Gunung Kawi, or Kintamani). Available warm or flash-chilled Japanese Iced style.",
+      "Diseduh langsung sesuai pesanan menggunakan rotasi Arabika single origin Dialectic (Gunung Arjuno, Panderman, Gunung Kawi, atau Kintamani). Tersedia sajian panas maupun dingin ala Japanese Ice Coffee.",
     image: "assets/images/hero-pourover.webp",
     gallery: [
       "assets/images/hero-pourover.webp",
@@ -300,7 +326,7 @@ export const PRODUCTS = [
     featured: true,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Regular Rp 18.000 traces to Dialectic's catalog; Large size & stock values are editable demo fixtures.",
+    dataNote: "Harga Reguler Rp 18.000 mengacu pada katalog Dialectic; ukuran Besar & jumlah stok adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["Regular", "Large"],
       "Ice Option": ["Hot", "Iced"],
@@ -324,9 +350,9 @@ export const PRODUCTS = [
     slug: "kopi-arabika-tubruk",
     name: "Kopi Arabika Tubruk",
     category: "Manual Brew",
-    subtitle: "Traditional Indonesian Immersion · Freshly Ground House Beans",
+    subtitle: "Seduhan Tradisional Nusantara · Biji House Roast Giling Segar",
     description:
-      "Classic Nusantara Kopi Tubruk brewed unfiltered from freshly ground Dialectic house beans—celebrated across Dialectic's daily coffee culture and Trivia Dialectic series.",
+      "Kopi Tubruk klasik Nusantara yang diseduh tanpa kertas saring dari biji kopi sangrai segar Dialectic—bagian tak terpisahkan dari budaya ngopi harian dan serial Trivia Dialectic.",
     image: "assets/images/tubruk-manual.webp",
     gallery: [
       "assets/images/tubruk-manual.webp",
@@ -339,18 +365,18 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Menu item verified on @dialecticcafe; Rp 15.000 price & stock count are editable demo fixtures.",
+    dataNote: "Menu terverifikasi di @dialecticcafe; harga Rp 15.000 & jumlah stok adalah data demo yang dapat diubah.",
     attributes: {},
     variations: [],
   },
   {
     id: "brew-003",
     slug: "dialectic-luwak-coffee-reserve",
-    name: "Dialectic Luwak Coffee (Limited Reserve)",
+    name: "Dialectic Luwak Coffee (Edisi Terbatas)",
     category: "Manual Brew",
-    subtitle: "Small-Batch Karangploso Jar Reserve · Currently Sold Out",
+    subtitle: "Koleksi Toples Bar Karangploso · Stok Sedang Habis",
     description:
-      "Limited-harvest Luwak Coffee featured in Dialectic Coffee & Roastery's Karangploso bar jars. Displayed here in Out-of-Stock state to demonstrate real-time stock guards.",
+      "Kopi Luwak panen terbatas yang hadir dalam toples khusus bar Dialectic Coffee & Roastery di Karangploso. Ditampilkan dalam status Stok Habis untuk mendemonstrasikan validasi stok otomatis.",
     image: "assets/images/tubruk-manual.webp",
     gallery: [
       "assets/images/tubruk-manual.webp",
@@ -363,22 +389,22 @@ export const PRODUCTS = [
     featured: false,
     availability: "out_of_stock",
     verifiedOrigin: true,
-    dataNote: "Product verified on @dialecticcafe; demo price and Out-of-Stock state illustrate catalog inventory rules.",
+    dataNote: "Produk terverifikasi di @dialecticcafe; harga demo dan status Stok Habis digunakan untuk ilustrasi aturan inventaris katalog.",
     attributes: {},
     variations: [],
   },
 
   // =========================================================================
-  // 3. ESPRESSO-BASED DRINKS
+  // 3. ESPRESSO BASED
   // =========================================================================
   {
     id: "esp-001",
     slug: "dialectic-cappuccino",
     name: "Dialectic Cappuccino",
     category: "Espresso-Based",
-    subtitle: "House Roast Espresso · Textured Fresh Milk",
+    subtitle: "Espresso House Roast · Susu Segar Bertekstur Lembut",
     description:
-      "Rich house-roasted espresso balanced with silky steamed milk or poured over ice. Built from Dialectic's verified café espresso menu.",
+      "Perpaduan kaya antara espresso hasil sangrai sendiri dengan microfoam susu hangat yang lembut atau disajikan dingin di atas es. Bagian dari menu espresso resmi kafe Dialectic.",
     image: "assets/images/espresso-pull.webp",
     gallery: [
       "assets/images/espresso-pull.webp",
@@ -391,7 +417,7 @@ export const PRODUCTS = [
     featured: true,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Regular Rp 20.000 traces to Dialectic's catalog; Large size & stock values are editable demo fixtures.",
+    dataNote: "Harga Reguler Rp 20.000 mengacu pada katalog Dialectic; ukuran Besar & jumlah stok adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["Regular", "Large"],
       "Ice Option": ["Hot", "Iced"],
@@ -415,9 +441,9 @@ export const PRODUCTS = [
     slug: "house-americano",
     name: "House Americano",
     category: "Espresso-Based",
-    subtitle: "Clean Double Extraction · Hot or Chilled Over Ice",
+    subtitle: "Ekstraksi Ganda Bersih · Tersedia Panas atau Dingin",
     description:
-      "Crisp espresso lengthened with hot spring water or brisk ice cubes, showcasing the clarity of Dialectic's Karangploso house roast.",
+      "Shot espresso segar yang dipadukan air mineral panas atau es batu jernih, menonjolkan karakter bersih dari biji kopi sangrai Karangploso.",
     image: "assets/images/espresso-pull.webp",
     gallery: [
       "assets/images/espresso-pull.webp",
@@ -430,7 +456,7 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Regular Rp 18.000 traces to Dialectic's catalog; Large size & stock values are editable demo fixtures.",
+    dataNote: "Harga Reguler Rp 18.000 mengacu pada katalog Dialectic; ukuran Besar & jumlah stok adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["Regular", "Large"],
       "Ice Option": ["Hot", "Iced"],
@@ -451,16 +477,16 @@ export const PRODUCTS = [
   },
 
   // =========================================================================
-  // 4. SIGNATURE COFFEE
+  // 4. SIGNATURE KOPI
   // =========================================================================
   {
     id: "sig-001",
     slug: "es-kopi-susu-dialectic",
     name: "Es Kopi Susu Dialectic",
     category: "Signature Coffee",
-    subtitle: "House Espresso · Fresh Milk · Palm Sugar",
+    subtitle: "House Espresso · Susu Segar · Gula Aren Murni",
     description:
-      "Dialectic Café's everyday signature iced milk coffee—pulled from house-roasted beans and layered cleanly over chilled milk and palm sugar.",
+      "Signature es kopi susu harian khas Dialectic Café—diekstrak dari biji sangrai sendiri dan berlapis rapi dengan susu segar dingin serta manis alami gula aren.",
     image: "assets/images/iced-signature.webp",
     gallery: [
       "assets/images/iced-signature.webp",
@@ -473,7 +499,7 @@ export const PRODUCTS = [
     featured: true,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Regular Rp 18.000 traces to Dialectic's catalog; Large size & Ice options are editable demo fixtures.",
+    dataNote: "Harga Reguler Rp 18.000 mengacu pada katalog Dialectic; ukuran Besar & opsi es adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["Regular", "Large"],
       "Ice Option": ["Iced", "Less Ice"],
@@ -497,9 +523,9 @@ export const PRODUCTS = [
     slug: "es-kopi-taro-eskopitaro",
     name: "Es Kopi Taro (Eskopitaro)",
     category: "Signature Coffee",
-    subtitle: "Malang Bar Favourite · Espresso & Velvety Taro",
+    subtitle: "Favorit Bar Malang · Espresso & Susu Taro Lembut",
     description:
-      "A standout crowd favourite from Dialectic's Google Maps reviews combining fragrant taro milk with a freshly pulled espresso shot.",
+      "Menu favorit pelanggan dalam ulasan Google Maps Dialectic Malang yang memadukan harum lembut susu taro dengan shot espresso segar di atas es.",
     image: "assets/images/iced-signature.webp",
     gallery: [
       "assets/images/iced-signature.webp",
@@ -512,7 +538,7 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Regular Rp 20.000 traces to Dialectic's catalog; Large size & Ice options are editable demo fixtures.",
+    dataNote: "Harga Reguler Rp 20.000 mengacu pada katalog Dialectic; ukuran Besar & opsi es adalah data demo yang dapat diubah.",
     attributes: {
       Size: ["Regular", "Large"],
       "Ice Option": ["Iced", "Less Ice"],
@@ -534,11 +560,11 @@ export const PRODUCTS = [
   {
     id: "sig-003",
     slug: "eskopi-1-literan-bottle",
-    name: "Eskopi 1 Literan (House Bottle)",
+    name: "Eskopi 1 Literan (Botol)",
     category: "Signature Coffee",
-    subtitle: "1L Shareable Bottle · Freshly Bottled to Order",
+    subtitle: "Botol 1L Siap Tuang · Diracik Segar Sesuai Pesanan",
     description:
-      "One-liter chilled bottle of Dialectic's signature Es Kopi Susu—verified on @dialecticroastery for gatherings, study tables, and home fridges. Low-stock daily batch.",
+      "Kemasan botol dingin 1 liter berisi Es Kopi Susu andalan Dialectic—terverifikasi di @dialecticroastery untuk menemani kumpul teman, meja belajar, hingga stok kulkas di rumah. Batch harian terbatas.",
     image: "assets/images/iced-signature.webp",
     gallery: [
       "assets/images/iced-signature.webp",
@@ -547,26 +573,26 @@ export const PRODUCTS = [
     basePrice: 75000,
     salePrice: 68000,
     sku: "DIA-SIG-1L",
-    stock: 3, // Low stock demo simple product
+    stock: 3, // Demo produk sederhana stok menipis
     featured: true,
     availability: "low_stock",
     verifiedOrigin: true,
-    dataNote: "Product verified on @dialecticroastery; demo price, sale price & 3-bottle batch stock are editable demo fixtures.",
+    dataNote: "Produk terverifikasi di @dialecticroastery; harga demo, harga promo & stok batch 3 botol adalah data simulasi yang dapat diubah.",
     attributes: {},
     variations: [],
   },
 
   // =========================================================================
-  // 5. NON-COFFEE BEVERAGES
+  // 5. NON-KOPI
   // =========================================================================
   {
     id: "non-001",
     slug: "matcha-green-tea-latte",
     name: "Matcha / Green Tea Latte",
     category: "Non-Coffee",
-    subtitle: "Whisked Earthy Green Tea · Steamed or Chilled Milk",
+    subtitle: "Teh Hijau Lembut · Susu Hangat atau Dingin",
     description:
-      "Smooth green tea whisked cleanly into fresh milk, offered warm for cool Karangploso evenings or brisk over ice.",
+      "Teh hijau matcha beraroma earthy yang dikocok halus bersama susu segar, cocok dinikmati hangat saat malam sejuk di Karangploso atau menyegarkan dengan es.",
     image: "assets/images/iced-signature.webp",
     gallery: [
       "assets/images/iced-signature.webp",
@@ -579,7 +605,7 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: true,
-    dataNote: "Regular Hot (Rp 16.000) & Iced (Rp 18.000) trace to Dialectic's catalog; Large size & stock are demo fixtures.",
+    dataNote: "Harga Reguler Panas (Rp 16.000) & Dingin (Rp 18.000) mengacu pada katalog Dialectic; ukuran Besar & stok adalah data demo.",
     attributes: {
       Size: ["Regular", "Large"],
       "Ice Option": ["Hot", "Iced"],
@@ -603,16 +629,16 @@ export const PRODUCTS = [
   },
 
   // =========================================================================
-  // 6. COFFEE GEAR (Editable Demo Storefront Item)
+  // 6. ALAT SEDUH (Item Demo Toko Online)
   // =========================================================================
   {
     id: "gear-001",
     slug: "dialectic-borosilicate-glass-server",
-    name: "Borosilicate Pour-Over Server (500ml)",
+    name: "Server Kaca Borosilikat Pour-Over (500ml)",
     category: "Coffee Gear",
-    subtitle: "Demo Home-Brew Companion · Clean Thermal Glass",
+    subtitle: "Pendamping Seduh Rumahan (Demo) · Kaca Tahan Panas",
     description:
-      "Heat-resistant 500ml glass range server suited to V60 manual brewing with Dialectic single-origin beans. Included as an editable demo merchandise fixture.",
+      "Server kopi kaca borosilikat tahan panas berkapasitas 500ml yang serasi untuk seduhan manual V60 dengan biji single origin Dialectic. Disertakan sebagai contoh katalog perlengkapan seduh demo.",
     image: "assets/images/hero-pourover.webp",
     gallery: [
       "assets/images/hero-pourover.webp",
@@ -625,7 +651,7 @@ export const PRODUCTS = [
     featured: false,
     availability: "in_stock",
     verifiedOrigin: false,
-    dataNote: "Demo merchandise fixture illustrating home-brew gear capability; confirm retail gear lineup with owner.",
+    dataNote: "Contoh produk merchandise demo untuk menampilkan fitur katalog alat seduh; konfirmasi daftar produk retail bersama pengelola.",
     attributes: {},
     variations: [],
   },
@@ -711,17 +737,17 @@ export function getProductTotalStock(product) {
 export function getStockMeta(stockCount) {
   const count = Math.max(0, Number(stockCount) || 0);
   if (count <= 0) {
-    return { status: "out_of_stock", label: "Out of Stock", tone: "danger", count: 0 };
+    return { status: "out_of_stock", label: "Stok Habis", tone: "danger", count: 0 };
   }
   if (count <= STORE_CONFIG.lowStockThreshold) {
-    return { status: "low_stock", label: `Low Stock (${count} left)`, tone: "warning", count };
+    return { status: "low_stock", label: `Stok Menipis (sisa ${count})`, tone: "warning", count };
   }
-  return { status: "in_stock", label: "In Stock", tone: "success", count };
+  return { status: "in_stock", label: "Tersedia", tone: "success", count };
 }
 
 export function formatAttributesLabel(attributes) {
   if (!attributes || typeof attributes !== "object") return "";
   return Object.entries(attributes)
-    .map(([key, value]) => `${key}: ${value}`)
+    .map(([key, value]) => `${formatAttributeName(key)}: ${formatAttributeValue(value)}`)
     .join(" · ");
 }

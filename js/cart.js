@@ -190,23 +190,23 @@ export function getCart() {
 export function addToCart({ productId, variationId = null, quantity = 1 }) {
   const product = getProductById(productId);
   if (!product) {
-    return { ok: false, error: "Product could not be found in the catalog." };
+    return { ok: false, error: "Produk tidak ditemukan di katalog." };
   }
 
   let variation = null;
   if (isVariableProduct(product)) {
     if (!variationId) {
-      return { ok: false, error: "Please select all required product options first." };
+      return { ok: false, error: "Silakan pilih semua opsi varian produk terlebih dahulu." };
     }
     variation = getVariationById(product, variationId);
     if (!variation) {
-      return { ok: false, error: "Selected product variation is unavailable." };
+      return { ok: false, error: "Varian produk yang dipilih tidak tersedia." };
     }
   }
 
   const maxStock = variation ? Math.max(0, Number(variation.stock) || 0) : Math.max(0, Number(product.stock) || 0);
   if (maxStock <= 0) {
-    return { ok: false, error: "This item or selected variation is currently out of stock." };
+    return { ok: false, error: "Produk atau varian yang dipilih sedang habis." };
   }
 
   const requestedQty = Math.max(1, Math.floor(Number(quantity) || 1));
@@ -222,20 +222,20 @@ export function addToCart({ productId, variationId = null, quantity = 1 }) {
     if (availableToAdd <= 0) {
       return {
         ok: false,
-        error: `Maximum stock reached (${maxStock} available) for ${product.name}.`,
+        error: `Batas stok maksimum tercapai (${maxStock} tersedia) untuk ${product.name}.`,
       };
     }
     if (requestedQty > availableToAdd) {
       existing.quantity = maxStock;
       addedQty = availableToAdd;
-      warning = `Quantity capped at available stock (${maxStock}).`;
+      warning = `Jumlah disesuaikan dengan stok tersedia (${maxStock}).`;
     } else {
       existing.quantity += requestedQty;
     }
   } else {
     const finalQty = Math.min(maxStock, requestedQty);
     if (requestedQty > maxStock) {
-      warning = `Quantity capped at available stock (${maxStock}).`;
+      warning = `Jumlah disesuaikan dengan stok tersedia (${maxStock}).`;
     }
     addedQty = finalQty;
     raw.items.push({
@@ -257,12 +257,12 @@ export function updateCartItemQuantity(lineKey, nextQuantity) {
   const raw = readRawCart();
   const index = raw.items.findIndex((line) => line.key === lineKey);
   if (index === -1) {
-    return { ok: false, error: "Item is no longer in your cart." };
+    return { ok: false, error: "Item sudah tidak ada di keranjang Anda." };
   }
 
   const parsed = Math.floor(Number(nextQuantity));
   if (!Number.isFinite(parsed)) {
-    return { ok: false, error: "Please enter a valid whole number." };
+    return { ok: false, error: "Masukkan angka bulat yang valid." };
   }
 
   if (parsed <= 0) {
@@ -292,7 +292,7 @@ export function updateCartItemQuantity(lineKey, nextQuantity) {
     maxStock,
     quantity: line.quantity,
     cart,
-    warning: clamped ? `Maximum available stock is ${maxStock}.` : null,
+    warning: clamped ? `Stok maksimum yang tersedia adalah ${maxStock}.` : null,
   };
 }
 
@@ -324,33 +324,33 @@ export function applyCoupon(rawCode) {
   const hydrated = hydrateCart(current);
 
   if (hydrated.items.length === 0) {
-    return { ok: false, error: "Add items to your cart before applying a coupon code." };
+    return { ok: false, error: "Tambahkan produk ke keranjang sebelum memakai kode kupon." };
   }
 
   if (!code) {
-    return { ok: false, error: "Please enter a coupon code." };
+    return { ok: false, error: "Silakan masukkan kode kupon terlebih dahulu." };
   }
 
   const coupon = STORE_CONFIG.coupons[code];
   if (!coupon) {
-    return { ok: false, error: `Coupon "${code}" is not recognized. Try DIA10, COFFEE15, or WELCOME.` };
+    return { ok: false, error: `Kupon "${code}" tidak dikenali. Coba DIA10, COFFEE15, atau WELCOME.` };
   }
 
   if (current.couponCode === code) {
-    return { ok: false, error: `Coupon "${code}" is already applied to your cart.` };
+    return { ok: false, error: `Kupon "${code}" sudah diterapkan di keranjang Anda.` };
   }
 
   if (current.couponCode && current.couponCode !== code) {
     return {
       ok: false,
-      error: `Coupon "${current.couponCode}" is currently active. Remove it first—coupons cannot be stacked.`,
+      error: `Kupon "${current.couponCode}" sedang aktif. Hapus terlebih dahulu karena kupon tidak dapat digabungkan.`,
     };
   }
 
   if (coupon.minSubtotal && hydrated.subtotal < coupon.minSubtotal) {
     return {
       ok: false,
-      error: `Coupon "${code}" requires a minimum subtotal of ${formatIDR(coupon.minSubtotal)}.`,
+      error: `Kupon "${code}" memerlukan minimal subtotal ${formatIDR(coupon.minSubtotal)}.`,
     };
   }
 
@@ -360,7 +360,7 @@ export function applyCoupon(rawCode) {
     ok: true,
     coupon,
     cart,
-    message: `Coupon ${code} applied (${coupon.label}).`,
+    message: `Kupon ${code} berhasil diterapkan (${coupon.label}).`,
   };
 }
 

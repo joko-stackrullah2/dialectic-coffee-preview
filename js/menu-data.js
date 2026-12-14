@@ -1,27 +1,21 @@
 /**
- * Dialectic Coffee & Roastery — Editable Menu Data Catalog
+ * Dialectic Coffee & Roastery — Katalog Data Menu Kafe
  *
- * All items below trace directly to verified Dialectic sources documented in
- * CONTENT-SOURCES.md (Google Maps listing, @dialecticcafe, @dialecticroastery,
- * and GoFood search index).
+ * Seluruh item di bawah mengacu langsung pada sumber terverifikasi Dialectic
+ * (Google Maps, @dialecticcafe, @dialecticroastery, dan indeks GoFood).
  *
- * To update items, prices, or availability, edit this file only—menu.html
- * renders dynamically from this catalog without touching HTML markup.
- *
- * Price convention:
- * - Numeric IDR values with `indicative: true` reflect GoFood catalog listings
- *   and are marked with `*` for owner confirmation before production launch.
- * - Items without a publicly verified price display `Confirm at bar` / `Seasonal`.
+ * Untuk memperbarui menu, harga, atau ketersediaan, cukup sunting file ini—
+ * halaman menu.html dirender secara dinamis tanpa perlu mengubah markup HTML.
  */
 
 export const MENU_CATEGORIES = [
-  { id: "all", label: "All Offerings" },
+  { id: "all", label: "Semua Menu" },
   { id: "manual-brew", label: "Manual Brew" },
   { id: "espresso", label: "Espresso Based" },
   { id: "signature-coffee", label: "Signature Es Kopi" },
-  { id: "non-coffee", label: "Non-Coffee & Tea" },
-  { id: "beans", label: "Roasted Beans (200g)" },
-  { id: "bites", label: "Light Bites" },
+  { id: "non-coffee", label: "Non-Kopi & Teh" },
+  { id: "beans", label: "Biji Kopi Sangrai (200g)" },
+  { id: "bites", label: "Camilan" },
 ];
 
 export const MENU_ITEMS = [
@@ -29,58 +23,58 @@ export const MENU_ITEMS = [
   {
     id: "v60-single-origin",
     category: "manual-brew",
-    name: "Indonesian Specialty Single Origin (V60)",
+    name: "Single Origin Specialty Indonesia (V60)",
     description:
-      "Hand-poured filter coffee rotating between Malang highland harvests (Arjuno, Panderman, Gunung Kawi) and selected Nusantara origins.",
+      "Kopi filter seduh manual dengan rotasi panen dataran tinggi Malang (Gunung Arjuno, Panderman, Gunung Kawi) dan origin pilihan Nusantara.",
     price: 18000,
     indicative: true,
-    serve: "Hot",
+    serve: "Panas",
     featured: true,
     image: "../assets/images/tubruk-manual.webp",
-    imageAlt: "Hand-poured V60 manual brew server alongside ceramic coffee cup and roasted beans",
+    imageAlt: "Server kaca manual brew V60 di samping cangkir keramik dan biji kopi sangrai",
   },
   {
     id: "japanese-ice-coffee",
     category: "manual-brew",
     name: "Japanese Ice Coffee",
     description:
-      "Flash-chilled single-origin pour-over brewed directly over ice for clean aromatics and bright highland clarity.",
+      "Seduhan pour-over single origin yang diteteskan langsung ke atas es untuk aroma bersih dan karakter cerah kopi dataran tinggi.",
     price: 18000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
     featured: true,
     image: "../assets/images/tubruk-manual.webp",
-    imageAlt: "Amber manual brew filter coffee served fresh",
+    imageAlt: "Seduhan kopi filter manual brew berwarna amber segar",
   },
   {
     id: "kopi-tubruk",
     category: "manual-brew",
     name: "Kopi Arabika Tubruk",
     description:
-      "Traditional Indonesian immersion brew featured in Dialectic's coffee trivia culture, brewed from freshly roasted house beans.",
+      "Seduhan rendam khas Indonesia yang lekat dengan serial Trivia Dialectic, diseduh dari biji kopi house roast yang baru digiling.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Hot",
+    priceLabel: "Tanya barista",
+    serve: "Panas",
   },
   {
     id: "kopi-kintamani",
     category: "manual-brew",
     name: "Kopi Kintamani",
     description:
-      "Balinese highland single-origin coffee listed on Dialectic's café menu, poured to order.",
+      "Single origin dataran tinggi Bali yang masuk dalam daftar menu kafe Dialectic, diseduh segar sesuai pesanan.",
     price: null,
-    priceLabel: "Seasonal",
-    serve: "Hot / Ice",
+    priceLabel: "Musiman",
+    serve: "Panas / Dingin",
   },
   {
     id: "luwak-coffee",
     category: "manual-brew",
     name: "Dialectic Luwak Coffee",
     description:
-      "Limited bar release stocked at Rest Area Karangploso in Dialectic Coffee & Roastery jars.",
+      "Rilisan bar edisi terbatas yang tersedia di Rest Area Karangploso dalam toples khusus Dialectic Coffee & Roastery.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Manual brew",
+    priceLabel: "Tanya barista",
+    serve: "Manual Brew",
   },
 
   // --- Espresso Based ---
@@ -89,259 +83,259 @@ export const MENU_ITEMS = [
     category: "espresso",
     name: "Espresso",
     description:
-      "Concentrated extraction pulled from Dialectic's in-house roasted beans.",
+      "Ekstraksi pekat dari biji kopi yang disangrai mandiri oleh Dialectic Roastery.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Hot",
+    priceLabel: "Tanya barista",
+    serve: "Panas",
     image: "../assets/images/espresso-pull.webp",
-    imageAlt: "Golden espresso crema pulling into a dark stoneware cup",
+    imageAlt: "Krema espresso keemasan mengalir ke dalam cangkir keramik gelap",
   },
   {
     id: "americano",
     category: "espresso",
     name: "Americano",
     description:
-      "Clean espresso diluted with hot water or served brisk over ice.",
+      "Espresso bersih yang dipadukan air panas atau disajikan segar di atas es.",
     price: 18000,
     indicative: true,
-    serve: "Hot / Ice",
+    serve: "Panas / Dingin",
   },
   {
     id: "cappuccino",
     category: "espresso",
     name: "Cappuccino",
     description:
-      "Balanced espresso paired with steamed milk and fine microfoam, available hot or iced.",
+      "Espresso seimbang berpadu susu steam dan microfoam lembut, tersedia panas maupun dingin.",
     price: 20000,
     indicative: true,
-    serve: "Hot / Ice",
+    serve: "Panas / Dingin",
     featured: true,
     image: "../assets/images/espresso-pull.webp",
-    imageAlt: "Rich espresso extraction prepared for Dialectic cappuccino",
+    imageAlt: "Ekstraksi espresso kaya krema untuk Cappuccino Dialectic Coffee",
   },
   {
     id: "moccacino-ice",
     category: "espresso",
     name: "Moccacino",
     description:
-      "House espresso blended with cocoa and chilled milk.",
+      "Perpaduan house espresso, cokelat, dan susu dingin yang lembut.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "kopi-hitam",
     category: "espresso",
     name: "Kopi Hitam",
     description:
-      "Straightforward black coffee brewed daily for unhurried evening conversation.",
+      "Sajian kopi hitam jujur yang diseduh setiap hari untuk menemani obrolan malam tanpa tergesa.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Hot / Ice",
+    priceLabel: "Tanya barista",
+    serve: "Panas / Dingin",
   },
 
-  // --- Signature & Flavoured Es Kopi ---
+  // --- Signature Es Kopi ---
   {
     id: "es-kopi-original",
     category: "signature-coffee",
     name: "Es Kopi Susu Dialectic (Original)",
     description:
-      "House espresso poured over cold fresh milk and pure palm sugar.",
+      "House espresso yang dituang di atas susu segar dingin dan gula aren murni.",
     price: 18000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
     featured: true,
     image: "../assets/images/iced-signature.webp",
-    imageAlt: "Chilled layered Es Kopi Susu and iced matcha espresso in ribbed glasses",
+    imageAlt: "Es Kopi Susu dan es kopi matcha berlapis rapi dalam gelas kaca",
   },
   {
     id: "es-kopi-taro",
     category: "signature-coffee",
     name: "Es Kopi Taro (Eskopitaro)",
     description:
-      "Dialectic café favourite combining espresso with creamy taro over ice.",
+      "Menu favorit pelanggan Dialectic yang memadukan espresso segar dan susu taro creamy di atas es.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "es-kopi-matcha",
     category: "signature-coffee",
     name: "Es Kopi Matcha",
     description:
-      "Layered earthy matcha green tea topped with a fresh shot of house espresso.",
+      "Lapisan teh hijau matcha yang lembut dipadukan dengan satu shot house espresso segar.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "es-kopi-hazelnut",
     category: "signature-coffee",
     name: "Es Kopi Hazelnut",
     description:
-      "Espresso, fresh milk, and roasted hazelnut notes served over ice.",
+      "Espresso, susu segar, dan aroma kacang hazelnut panggang yang disajikan dingin.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "es-kopi-caramel",
     category: "signature-coffee",
     name: "Es Kopi Caramel",
     description:
-      "Iced milk coffee rounded with smooth caramel sweetness.",
+      "Es kopi susu berpadu manis lembut karamel yang seimbang.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "es-kopi-tiramisu",
     category: "signature-coffee",
     name: "Es Kopi Tiramisu",
     description:
-      "Dessert-inspired iced espresso milk drink with tiramisu character.",
+      "Minuman es kopi susu terinspirasi dessert dengan sentuhan rasa tiramisu yang lembut.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "es-kopi-strawberry",
     category: "signature-coffee",
     name: "Es Kopi Strawberry",
     description:
-      "Chilled espresso and fresh milk layered with bright strawberry syrup.",
+      "Espresso dingin dan susu segar yang berlapis dengan sirup stroberi segar.",
     price: 20000,
     indicative: true,
-    serve: "Ice",
+    serve: "Dingin",
   },
   {
     id: "eskopi-1-liter",
     category: "signature-coffee",
-    name: "Eskopi 1 Literan (Bottle)",
+    name: "Eskopi 1 Literan (Botol)",
     description:
-      "Shareable one-liter cold coffee bottle available via direct Instagram DM or WhatsApp order.",
+      "Botol es kopi dingin 1 liter siap berbagi, tersedia lewat pemesanan langsung DM Instagram atau WhatsApp.",
     price: null,
-    priceLabel: "Order via DM / WA",
-    serve: "1 Liter Bottle",
+    priceLabel: "Pesan via DM / WA",
+    serve: "Botol 1 Liter",
   },
 
-  // --- Non-Coffee & Tea ---
+  // --- Non-Kopi & Teh ---
   {
     id: "matcha-latte",
     category: "non-coffee",
     name: "Matcha / Green Tea Latte",
     description:
-      "Japanese-style green tea whisked with fresh milk, served hot or iced.",
+      "Teh hijau gaya Jepang yang dikocok halus bersama susu segar, tersedia panas atau dingin.",
     price: 18000,
     indicative: true,
-    serve: "Hot Rp 16.000* / Ice Rp 18.000*",
+    serve: "Panas Rp 16.000* / Dingin Rp 18.000*",
   },
   {
     id: "taro-latte",
     category: "non-coffee",
     name: "Taro Latte",
     description:
-      "Velvety sweet taro milk beverage, served warm or chilled.",
+      "Minuman susu taro manis yang lembut, dapat dinikmati hangat maupun dingin.",
     price: 18000,
     indicative: true,
-    serve: "Hot Rp 16.000* / Ice Rp 18.000*",
+    serve: "Panas Rp 16.000* / Dingin Rp 18.000*",
   },
   {
     id: "red-velvet",
     category: "non-coffee",
     name: "Red Velvet Dialectic",
     description:
-      "Rich cocoa-tinted red velvet milk drink available hot or iced.",
+      "Minuman susu red velvet dengan sentuhan kakao lembut, tersedia panas atau dingin.",
     price: 18000,
     indicative: true,
-    serve: "Hot Rp 16.000* / Ice Rp 18.000*",
+    serve: "Panas Rp 16.000* / Dingin Rp 18.000*",
   },
   {
     id: "chocolate-milkshake",
     category: "non-coffee",
     name: "Chocolate Milkshake",
     description:
-      "Cold blended chocolate beverage featured on Dialectic's Google Maps menu highlights.",
+      "Minuman cokelat dingin creamy yang menjadi salah satu sorotan menu Google Maps Dialectic.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Ice",
+    priceLabel: "Tanya barista",
+    serve: "Dingin",
   },
 
-  // --- Roasted Beans (200g Packaged) ---
+  // --- Biji Kopi Sangrai (Kemasan 200g) ---
   {
     id: "bean-arjuna-arabika",
     category: "beans",
-    name: "Arabika Malang Arjuna (Full Wash, 1200 masl)",
+    name: "Arabika Malang Arjuna (Full Wash, 1200 mdpl)",
     description:
-      "Signature Malang highland Arabica roasted in-house; available as whole bean or custom ground for home brewing (200g pouch).",
+      "Arabika andalan dataran tinggi Malang yang disangrai mandiri; tersedia biji utuh (Whole Bean) atau giling untuk seduhan rumah (pouch 200g).",
     price: 53000,
     indicative: true,
-    serve: "200g · Whole / Ground",
+    serve: "200g · Biji Utuh / Giling",
     featured: true,
     image: "../assets/images/beans-pouch.webp",
-    imageAlt: "Minimalist matte-black 200g coffee pouches on dark basalt stone",
+    imageAlt: "Kemasan pouch hitam matte 200g biji kopi Dialectic Roastery di atas batu basal",
   },
   {
     id: "bean-gunung-kawi-honey",
     category: "beans",
     name: "Arabika Gunung Kawi (Honey Banana)",
     description:
-      "Post-harvest processed in the Malang highlands by Dialectic Roastery. Check current harvest batch via @dialecticroastery.",
+      "Diproses pascapanen di dataran tinggi Malang oleh Dialectic Roastery. Cek ketersediaan batch panen terbaru melalui @dialecticroastery.",
     price: null,
-    priceLabel: "Seasonal · Ask roastery",
-    serve: "Whole / Ground",
+    priceLabel: "Musiman · Tanya roastery",
+    serve: "Biji Utuh / Giling",
   },
   {
     id: "bean-arjuna-robusta",
     category: "beans",
     name: "Robusta Arjuna Malang",
     description:
-      "Bold East Java mountain Robusta roasted fresh in small batches (200g whole bean or ground).",
+      "Robusta pegunungan Jawa Timur berkarakter mantap yang disangrai segar small-batch (200g biji utuh atau giling).",
     price: 40000,
     indicative: true,
-    serve: "200g · Whole / Ground",
+    serve: "200g · Biji Utuh / Giling",
   },
   {
     id: "bean-sindoro-sumbing",
     category: "beans",
     name: "Arabika Sindoro-Sumbing Temanggung",
     description:
-      "Central Java highland Arabica roasted for filter and espresso home brewers (200g whole bean or ground).",
+      "Arabika dataran tinggi Jawa Tengah hasil sangrai Dialectic untuk seduhan filter maupun espresso rumahan (200g biji utuh atau giling).",
     price: 55000,
     indicative: true,
-    serve: "200g · Whole / Ground",
+    serve: "200g · Biji Utuh / Giling",
   },
 
-  // --- Light Bites ---
+  // --- Camilan ---
   {
     id: "french-fries",
     category: "bites",
-    name: "French Fries (Kentang Goreng)",
+    name: "Kentang Goreng (French Fries)",
     description:
-      "Crisp golden potato fries served warm for sharing across evening tables.",
+      "Kentang goreng keemasan yang renyah dan hangat, pas dinikmati bersama di meja malam.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Snack",
+    priceLabel: "Tanya barista",
+    serve: "Camilan",
   },
   {
     id: "onion-rings",
     category: "bites",
     name: "Onion Rings",
     description:
-      "Crispy battered onion rings listed among Dialectic's café companion snacks.",
+      "Bawang bombai goreng berbalut tepung renyah sebagai teman ngopi santai di Dialectic.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Snack",
+    priceLabel: "Tanya barista",
+    serve: "Camilan",
   },
   {
     id: "roti-bakar",
     category: "bites",
-    name: "Roti Bakar (Grilled Toast)",
+    name: "Roti Bakar",
     description:
-      "Warm toasted bread prepared as a companion to evening coffee sessions.",
+      "Roti panggang hangat sebagai pendamping pas untuk sesi kopi sore hingga malam.",
     price: null,
-    priceLabel: "Ask barista",
-    serve: "Snack",
+    priceLabel: "Tanya barista",
+    serve: "Camilan",
   },
 ];
 

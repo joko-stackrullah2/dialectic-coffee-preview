@@ -78,9 +78,9 @@ function initCheckoutPage() {
   function renderEmptyGuard() {
     rootEl.innerHTML = `
       <div class="cart-empty" style="padding-block: var(--space-16); border-block: 1px solid var(--color-border); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5);">
-        <h2 class="section-heading">Your bag is empty.</h2>
-        <p class="prose">Add coffee beans, manual brews, or signature drinks to your shopping bag before proceeding to checkout.</p>
-        <a class="btn btn--primary" href="shop.html">Return to Online Shop</a>
+        <h2 class="section-heading">Keranjang belanja Anda kosong.</h2>
+        <p class="prose">Tambahkan biji kopi sangrai, manual brew, atau signature es kopi ke keranjang sebelum melanjutkan ke checkout.</p>
+        <a class="btn btn--primary" href="shop.html">Kembali ke Toko Online</a>
       </div>
     `;
     const box = rootEl.querySelector(".cart-empty");
@@ -103,12 +103,12 @@ function initCheckoutPage() {
           <form class="checkout-form" data-checkout-form novalidate aria-labelledby="checkout-page-title">
             <div class="checkout-error-summary" data-checkout-error-summary role="alert" tabindex="-1" hidden></div>
 
-            <!-- A. Customer Information -->
+            <!-- A. Informasi Pemesan -->
             <fieldset class="checkout-section">
-              <legend class="checkout-section__legend">1. Customer Information</legend>
+              <legend class="checkout-section__legend">1. Informasi Pemesan</legend>
               <div class="form-grid">
                 <div class="form-field form-field--full">
-                  <label class="form-label" for="co-full-name">Full Name <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-full-name">Nama Lengkap <span class="form-required" aria-hidden="true">*</span></label>
                   <input
                     id="co-full-name"
                     class="form-input"
@@ -122,11 +122,11 @@ function initCheckoutPage() {
                     data-error="err-full-name"
                     enterkeyhint="next"
                   >
-                  <span id="err-full-name" class="form-error" hidden>Please enter your full name (at least 2 characters).</span>
+                  <span id="err-full-name" class="form-error" hidden>Masukkan nama lengkap Anda (minimal 2 karakter).</span>
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="co-email">Email Address <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-email">Alamat Email <span class="form-required" aria-hidden="true">*</span></label>
                   <input
                     id="co-email"
                     class="form-input"
@@ -142,11 +142,11 @@ function initCheckoutPage() {
                     data-error="err-email"
                     enterkeyhint="next"
                   >
-                  <span id="err-email" class="form-error" hidden>Please enter a valid email address (e.g., name@example.com).</span>
+                  <span id="err-email" class="form-error" hidden>Masukkan alamat email yang valid (mis. nama@contoh.com).</span>
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="co-phone">Phone / WhatsApp Number <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-phone">Nomor Telepon / WhatsApp <span class="form-required" aria-hidden="true">*</span></label>
                   <input
                     id="co-phone"
                     class="form-input"
@@ -161,14 +161,14 @@ function initCheckoutPage() {
                     data-error="err-phone"
                     enterkeyhint="next"
                   >
-                  <span id="err-phone" class="form-error" hidden>Please enter a valid phone number (9 to 15 digits).</span>
+                  <span id="err-phone" class="form-error" hidden>Masukkan nomor telepon yang valid (9 hingga 15 digit).</span>
                 </div>
               </div>
             </fieldset>
 
-            <!-- B. Fulfillment Method -->
+            <!-- B. Metode Pengambilan / Pengiriman -->
             <fieldset class="checkout-section">
-              <legend class="checkout-section__legend">2. Fulfillment Method (Demo)</legend>
+              <legend class="checkout-section__legend">2. Metode Pengambilan / Pengiriman (Demo)</legend>
               <div class="choice-grid">
                 <label class="choice-card">
                   <input type="radio" name="fulfillmentMethod" value="pickup" ${fulfillmentMethod === "pickup" ? "checked" : ""}>
@@ -195,7 +195,7 @@ function initCheckoutPage() {
 
               <!-- Pickup Location Subpanel -->
               <div class="fulfillment-subpanel" data-pickup-panel ${fulfillmentMethod === "pickup" ? "" : "hidden"}>
-                <p class="item-heading">Select a verified Dialectic pickup counter <span class="form-required" aria-hidden="true">*</span></p>
+                <p class="item-heading">Pilih lokasi pengambilan resmi Dialectic <span class="form-required" aria-hidden="true">*</span></p>
                 <div class="choice-stack">
                   ${pickupCfg.locations
                     .map(
@@ -212,21 +212,21 @@ function initCheckoutPage() {
                     )
                     .join("")}
                 </div>
-                <p class="form-hint">${escapeHtml(pickupCfg.estimate)} · Demo workflow only—confirm live pickup availability with Dialectic directly.</p>
+                <p class="form-hint">${escapeHtml(pickupCfg.estimate)} · Hanya alur demo—konfirmasi ketersediaan pengambilan langsung ke Dialectic.</p>
               </div>
 
               <!-- Delivery Notice Subpanel -->
               <div class="fulfillment-subpanel" data-delivery-panel ${fulfillmentMethod === "delivery" ? "" : "hidden"}>
-                <p class="item-heading">Simulated Local Delivery</p>
-                <p class="form-hint">${escapeHtml(deliveryCfg.estimate)} · Flat demo courier fee ${formatIDR(deliveryCfg.fee)} (free on demo orders from ${formatIDR(deliveryCfg.freeOver)}).</p>
+                <p class="item-heading">Simulasi Pengiriman Lokal</p>
+                <p class="form-hint">${escapeHtml(deliveryCfg.estimate)} · Tarif kurir demo flat ${formatIDR(deliveryCfg.fee)} (gratis ongkir demo mulai belanja ${formatIDR(deliveryCfg.freeOver)}).</p>
                 <label class="checkbox-row">
                   <input type="checkbox" name="sameAsBilling" data-same-as-billing ${sameAsBilling ? "checked" : ""}>
-                  <span>Deliver to the same address as billing address below</span>
+                  <span>Kirim ke alamat yang sama dengan alamat penagihan di bawah</span>
                 </label>
 
                 <div class="form-grid" data-separate-delivery-fields ${sameAsBilling ? "hidden" : ""}>
                   <div class="form-field form-field--full">
-                    <label class="form-label" for="co-del-address">Delivery Street Address <span class="form-required" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="co-del-address">Alamat Lengkap Pengiriman <span class="form-required" aria-hidden="true">*</span></label>
                     <textarea
                       id="co-del-address"
                       class="form-textarea"
@@ -235,10 +235,10 @@ function initCheckoutPage() {
                       aria-invalid="false"
                       data-error="err-del-address"
                     >${escapeHtml(draft.deliveryAddress || "")}</textarea>
-                    <span id="err-del-address" class="form-error" hidden>Please enter the delivery street address.</span>
+                    <span id="err-del-address" class="form-error" hidden>Masukkan alamat lengkap pengiriman.</span>
                   </div>
                   <div class="form-field">
-                    <label class="form-label" for="co-del-city">Delivery City / Regency <span class="form-required" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="co-del-city">Kota / Kabupaten Pengiriman <span class="form-required" aria-hidden="true">*</span></label>
                     <input
                       id="co-del-city"
                       class="form-input"
@@ -249,10 +249,10 @@ function initCheckoutPage() {
                       aria-invalid="false"
                       data-error="err-del-city"
                     >
-                    <span id="err-del-city" class="form-error" hidden>Please enter the delivery city or regency.</span>
+                    <span id="err-del-city" class="form-error" hidden>Masukkan kota atau kabupaten tujuan pengiriman.</span>
                   </div>
                   <div class="form-field">
-                    <label class="form-label" for="co-del-postal">Delivery Postal Code <span class="form-required" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="co-del-postal">Kode Pos Pengiriman <span class="form-required" aria-hidden="true">*</span></label>
                     <input
                       id="co-del-postal"
                       class="form-input"
@@ -264,33 +264,33 @@ function initCheckoutPage() {
                       aria-invalid="false"
                       data-error="err-del-postal"
                     >
-                    <span id="err-del-postal" class="form-error" hidden>Please enter a 5-digit postal code.</span>
+                    <span id="err-del-postal" class="form-error" hidden>Masukkan kode pos 5 digit yang valid.</span>
                   </div>
                 </div>
               </div>
             </fieldset>
 
-            <!-- C. Billing Address -->
+            <!-- C. Alamat Penagihan -->
             <fieldset class="checkout-section">
-              <legend class="checkout-section__legend">3. Billing Address</legend>
+              <legend class="checkout-section__legend">3. Alamat Penagihan</legend>
               <div class="form-grid">
                 <div class="form-field form-field--full">
-                  <label class="form-label" for="co-address">Street Address <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-address">Alamat Lengkap <span class="form-required" aria-hidden="true">*</span></label>
                   <textarea
                     id="co-address"
                     class="form-textarea"
                     name="address"
                     autocomplete="billing street-address"
                     required
-                    placeholder="Street name, house / building number, RT/RW or landmark"
+                    placeholder="Nama jalan, nomor rumah / gedung, RT/RW atau patokan"
                     aria-invalid="false"
                     data-error="err-address"
                   >${escapeHtml(draft.address || "")}</textarea>
-                  <span id="err-address" class="form-error" hidden>Please enter your street address.</span>
+                  <span id="err-address" class="form-error" hidden>Masukkan alamat jalan lengkap Anda.</span>
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="co-city">City / Regency <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-city">Kota / Kabupaten <span class="form-required" aria-hidden="true">*</span></label>
                   <input
                     id="co-city"
                     class="form-input"
@@ -298,17 +298,17 @@ function initCheckoutPage() {
                     name="city"
                     autocomplete="billing address-level2"
                     required
-                    placeholder="e.g., Kota Malang / Kab. Malang"
+                    placeholder="mis. Kota Malang / Kab. Malang"
                     value="${escapeHtml(draft.city || "")}"
                     aria-invalid="false"
                     data-error="err-city"
                     enterkeyhint="next"
                   >
-                  <span id="err-city" class="form-error" hidden>Please enter your city or regency.</span>
+                  <span id="err-city" class="form-error" hidden>Masukkan kota atau kabupaten Anda.</span>
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="co-province">Province <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-province">Provinsi <span class="form-required" aria-hidden="true">*</span></label>
                   <input
                     id="co-province"
                     class="form-input"
@@ -316,17 +316,17 @@ function initCheckoutPage() {
                     name="province"
                     autocomplete="billing address-level1"
                     required
-                    placeholder="e.g., Jawa Timur"
+                    placeholder="mis. Jawa Timur"
                     value="${escapeHtml(draft.province || "")}"
                     aria-invalid="false"
                     data-error="err-province"
                     enterkeyhint="next"
                   >
-                  <span id="err-province" class="form-error" hidden>Please enter your province.</span>
+                  <span id="err-province" class="form-error" hidden>Masukkan nama provinsi Anda.</span>
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="co-postal">Postal Code <span class="form-required" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="co-postal">Kode Pos <span class="form-required" aria-hidden="true">*</span></label>
                   <input
                     id="co-postal"
                     class="form-input"
@@ -341,17 +341,17 @@ function initCheckoutPage() {
                     data-error="err-postal"
                     enterkeyhint="next"
                   >
-                  <span id="err-postal" class="form-error" hidden>Please enter a valid 5-digit Indonesian postal code.</span>
+                  <span id="err-postal" class="form-error" hidden>Masukkan kode pos Indonesia 5 digit yang valid.</span>
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="co-notes">Order Notes (Optional)</label>
+                  <label class="form-label" for="co-notes">Catatan Pesanan (Opsional)</label>
                   <input
                     id="co-notes"
                     class="form-input"
                     type="text"
                     name="notes"
-                    placeholder="Grind preference, sugar note, landmark…"
+                    placeholder="Permintaan gilingan, takaran gula, patokan…"
                     value="${escapeHtml(draft.notes || "")}"
                     enterkeyhint="done"
                   >
@@ -359,10 +359,10 @@ function initCheckoutPage() {
               </div>
             </fieldset>
 
-            <!-- D. Simulated Payment Selection -->
+            <!-- D. Metode Pembayaran Simulasi -->
             <fieldset class="checkout-section">
-              <legend class="checkout-section__legend">4. Payment Method (Simulation Only)</legend>
-              <p class="meta-text">No real payment gateway is connected. Choose any simulated payment option below to demonstrate the complete checkout flow.</p>
+              <legend class="checkout-section__legend">4. Metode Pembayaran (Khusus Simulasi)</legend>
+              <p class="meta-text">Tidak ada payment gateway asli yang terhubung. Pilih salah satu opsi pembayaran simulasi di bawah untuk menguji alur checkout lengkap.</p>
 
               <div class="choice-stack" data-payment-methods-list>
                 ${STORE_CONFIG.paymentMethods
@@ -380,7 +380,7 @@ function initCheckoutPage() {
                         <span class="choice-card__body">
                           <span class="choice-card__top">
                             <span class="choice-card__title">${escapeHtml(method.label)}</span>
-                            ${method.pickupOnly ? `<span class="meta-text">Store Pickup only</span>` : ""}
+                            ${method.pickupOnly ? `<span class="meta-text">Khusus Ambil di Toko</span>` : ""}
                           </span>
                           <span class="choice-card__desc">${escapeHtml(method.description)}</span>
                         </span>
@@ -394,7 +394,7 @@ function initCheckoutPage() {
             </fieldset>
 
             <button class="btn btn--primary checkout-submit-btn" type="submit" data-checkout-submit>
-              Place Demo Order &amp; Proceed to Payment
+              Buat Pesanan Demo &amp; Lanjut Bayar
             </button>
           </form>
 
@@ -477,45 +477,45 @@ function initCheckoutPage() {
 
     if (name === "fullName") {
       if (val.length < 2) {
-        const msg = "Please enter your full name (at least 2 characters).";
+        const msg = "Masukkan nama lengkap Anda (minimal 2 karakter).";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
     } else if (name === "email") {
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
       if (!emailOk) {
-        const msg = "Please enter a valid email address (e.g., name@example.com).";
+        const msg = "Masukkan alamat email yang valid (mis. nama@contoh.com).";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
     } else if (name === "phone") {
       const digits = val.replace(/\D/g, "");
       if (digits.length < 9 || digits.length > 15) {
-        const msg = "Please enter a valid phone number (9 to 15 digits).";
+        const msg = "Masukkan nomor telepon yang valid (9 hingga 15 digit).";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
     } else if (name === "address" || name === "deliveryAddress") {
       if (val.length < 5) {
-        const msg = "Please enter a complete street address (at least 5 characters).";
+        const msg = "Masukkan alamat jalan yang lengkap (minimal 5 karakter).";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
     } else if (name === "city" || name === "deliveryCity") {
       if (val.length < 2) {
-        const msg = "Please enter a valid city or regency.";
+        const msg = "Masukkan nama kota atau kabupaten yang valid.";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
     } else if (name === "province") {
       if (val.length < 2) {
-        const msg = "Please enter your province.";
+        const msg = "Masukkan nama provinsi Anda.";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
     } else if (name === "postalCode" || name === "deliveryPostalCode") {
       if (!/^\d{5}$/.test(val)) {
-        const msg = "Please enter a valid 5-digit postal code (e.g., 65152).";
+        const msg = "Masukkan kode pos 5 digit yang valid (mis. 65152).";
         setFieldError(inputEl, msg);
         return { el: inputEl, msg };
       }
@@ -539,12 +539,12 @@ function initCheckoutPage() {
     }
 
     if (fulfillmentMethod === "pickup" && !pickupLocationId) {
-      errors.push({ el: null, msg: "Please select a Dialectic Store Pickup location." });
+      errors.push({ el: null, msg: "Silakan pilih lokasi Ambil di Toko Dialectic." });
     }
 
     if (errors.length > 0) {
       errorSummaryEl.innerHTML = `
-        <strong>Please correct ${errors.length} ${errors.length === 1 ? "field" : "fields"} before continuing:</strong>
+        <strong>Harap perbaiki ${errors.length} kolom sebelum melanjutkan:</strong>
         <ul>${errors.map((e) => `<li>${escapeHtml(e.msg)}</li>`).join("")}</ul>
       `;
       errorSummaryEl.hidden = false;
@@ -571,7 +571,7 @@ function initCheckoutPage() {
       if (qrisRadio) qrisRadio.checked = true;
       showNotification({
         type: "info",
-        message: "Switched to QRIS Demo because Cash on Pickup is available for Store Pickup only.",
+        message: "Dialihkan ke QRIS Demo karena Bayar di Tempat hanya tersedia untuk opsi Ambil di Toko.",
       });
     }
   }
@@ -590,13 +590,13 @@ function initCheckoutPage() {
     if (deliveryFeeEl) {
       const deliveryTotals = calculateCartTotals(currentCart, { fulfillmentMethod: "delivery" });
       deliveryFeeEl.textContent = deliveryTotals.freeShippingApplied
-        ? "Free (Demo)"
+        ? "Gratis (Demo)"
         : formatIDR(deliveryTotals.shippingFee);
     }
 
     // Update submit CTA with exact dynamic total
     if (submitBtn) {
-      submitBtn.textContent = `Place Demo Order & Proceed to Payment · ${formatIDR(totals.total)}`;
+      submitBtn.textContent = `Buat Pesanan Demo & Lanjut Bayar · ${formatIDR(totals.total)}`;
     }
 
     // Render live payment method preview box
@@ -620,7 +620,7 @@ function initCheckoutPage() {
             <div>
               <p class="checkout-item__name">${escapeHtml(line.name)}</p>
               ${attrs ? `<p class="checkout-item__meta">${escapeHtml(attrs)}</p>` : ""}
-              <p class="checkout-item__meta tabular">Qty ${line.quantity} × ${formatIDR(line.unitPrice)}</p>
+              <p class="checkout-item__meta tabular">Jumlah ${line.quantity} × ${formatIDR(line.unitPrice)}</p>
             </div>
             <span class="checkout-item__price tabular">${formatIDR(line.lineSubtotal)}</span>
           </li>
@@ -630,36 +630,36 @@ function initCheckoutPage() {
 
     const shippingLabel =
       fulfillmentMethod === "pickup"
-        ? "Store Pickup Fee"
+        ? "Biaya Ambil di Toko"
         : totals.freeShippingApplied
-          ? "Local Delivery (Free Demo)"
-          : "Local Delivery Fee (Demo)";
+          ? "Pengiriman Lokal (Gratis Demo)"
+          : "Biaya Pengiriman Lokal (Demo)";
 
     summaryEl.innerHTML = `
-      <h2 id="co-summary-title" class="checkout-summary__title">Order Summary</h2>
+      <h2 id="co-summary-title" class="checkout-summary__title">Ringkasan Pesanan</h2>
       <ul class="checkout-items-list">${itemsHtml}</ul>
 
       <div class="checkout-coupon-inline">
-        <label class="visually-hidden" for="co-coupon-input">Coupon code</label>
+        <label class="visually-hidden" for="co-coupon-input">Kode kupon</label>
         <input
           id="co-coupon-input"
           type="text"
-          placeholder="Coupon code (DIA10)"
+          placeholder="Kode kupon (DIA10)"
           autocomplete="off"
           data-co-coupon-input
           ${inPaymentStage ? "disabled" : ""}
         >
-        <button class="btn btn--outline" type="button" data-co-coupon-apply ${inPaymentStage ? "disabled" : ""}>Apply</button>
+        <button class="btn btn--outline" type="button" data-co-coupon-apply ${inPaymentStage ? "disabled" : ""}>Terapkan</button>
       </div>
       ${
         totals.coupon
           ? `
             <div class="coupon-active-pill" style="padding: var(--space-2) var(--space-3); background: var(--color-success-bg); color: var(--color-success); display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm);">
-              <span><strong>${escapeHtml(totals.coupon.code)}</strong> applied</span>
+              <span><strong>${escapeHtml(totals.coupon.code)}</strong> aktif</span>
               ${
                 inPaymentStage
                   ? ""
-                  : `<button type="button" data-co-coupon-remove style="text-decoration: underline; font-weight: 600;">Remove</button>`
+                  : `<button type="button" data-co-coupon-remove style="text-decoration: underline; font-weight: 600;">Hapus</button>`
               }
             </div>
           `
@@ -675,7 +675,7 @@ function initCheckoutPage() {
           totals.discount > 0
             ? `
               <div class="checkout-ledger__row checkout-ledger__row--discount">
-                <span>Discount (${escapeHtml(totals.coupon.code)})</span>
+                <span>Diskon (${escapeHtml(totals.coupon.code)})</span>
                 <span class="tabular">${formatIDR(-totals.discount)}</span>
               </div>
             `
@@ -695,7 +695,7 @@ function initCheckoutPage() {
         </div>
       </div>
 
-      <a class="text-link" href="cart.html">Edit Shopping Bag</a>
+      <a class="text-link" href="cart.html">Ubah Keranjang Belanja</a>
     `;
 
     // Remove any inline styles cleanly by swapping with utility classes if present
@@ -710,16 +710,16 @@ function initCheckoutPage() {
       const code = summaryEl.querySelector("[data-co-coupon-input]")?.value || "";
       const res = applyCoupon(code);
       if (!res.ok) {
-        showNotification({ type: "error", title: "Coupon not applied", message: res.error });
+        showNotification({ type: "error", title: "Kupon tidak diterapkan", message: res.error });
         return;
       }
-      showNotification({ type: "success", title: "Coupon applied", message: res.message });
+      showNotification({ type: "success", title: "Kupon diterapkan", message: res.message });
     });
 
     summaryEl.querySelector("[data-co-coupon-remove]")?.addEventListener("click", () => {
       const res = removeCoupon();
       if (res.ok) {
-        showNotification({ type: "info", message: `Coupon ${res.removedCode} removed.` });
+        showNotification({ type: "info", message: `Kupon ${res.removedCode} telah dihapus.` });
       }
     });
   }
@@ -784,8 +784,8 @@ function initCheckoutPage() {
     if (!validateAllFields()) {
       showNotification({
         type: "error",
-        title: "Check required fields",
-        message: "Please complete the highlighted checkout fields before proceeding to payment.",
+        title: "Periksa kolom wajib",
+        message: "Harap lengkapi kolom checkout yang ditandai sebelum melanjutkan ke pembayaran.",
       });
       return;
     }

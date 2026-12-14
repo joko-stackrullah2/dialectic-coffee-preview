@@ -9,6 +9,7 @@ import { formatIDR, resolveSitePath } from "./config.js";
 import {
   PRODUCT_CATEGORIES,
   PRODUCTS,
+  getCategoryLabel,
   isVariableProduct,
   getProductPriceSummary,
   getProductTotalStock,
@@ -90,6 +91,7 @@ function initShopPage() {
       const haystack = [
         product.name,
         product.category,
+        getCategoryLabel(product.category),
         product.subtitle,
         product.description,
         product.sku,
@@ -104,7 +106,7 @@ function initShopPage() {
     } else if (sortMode === "price-desc") {
       list = [...list].sort((a, b) => getProductPriceSummary(b).min - getProductPriceSummary(a).min);
     } else if (sortMode === "name-asc") {
-      list = [...list].sort((a, b) => a.name.localeCompare(b.name, "en"));
+      list = [...list].sort((a, b) => a.name.localeCompare(b.name, "id"));
     } else if (sortMode === "featured") {
       list = [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
     }
@@ -121,18 +123,16 @@ function initShopPage() {
 
     if (statusEl) {
       const activeLabel =
-        PRODUCT_CATEGORIES.find((c) => c.id === activeCategory)?.label || "All Products";
-      statusEl.textContent = `Showing ${products.length} ${
-        products.length === 1 ? "product" : "products"
-      } in ${activeLabel}`;
+        PRODUCT_CATEGORIES.find((c) => c.id === activeCategory)?.label || "Semua Produk";
+      statusEl.textContent = `Menampilkan ${products.length} produk di ${activeLabel}`;
     }
 
     if (products.length === 0) {
       gridEl.innerHTML = `
         <div class="shop-empty">
-          <p class="item-heading">No matching products found.</p>
-          <p class="prose">Try clearing your search or switching back to All Products to explore the full Dialectic catalog.</p>
-          <button class="btn btn--outline" type="button" data-shop-reset>Reset filters</button>
+          <p class="item-heading">Produk tidak ditemukan.</p>
+          <p class="prose">Coba hapus kata kunci pencarian atau kembali ke Semua Produk untuk menjelajahi seluruh katalog Dialectic.</p>
+          <button class="btn btn--outline" type="button" data-shop-reset>Atur ulang filter</button>
         </div>
       `;
       gridEl.querySelector("[data-shop-reset]")?.addEventListener("click", () => {
@@ -165,7 +165,7 @@ function initShopPage() {
       article.dataset.productId = product.id;
 
       const priceHtml = priceInfo.hasRange
-        ? `<span class="product-card__price tabular">From ${formatIDR(priceInfo.min)}</span>${
+        ? `<span class="product-card__price tabular">Mulai ${formatIDR(priceInfo.min)}</span>${
             priceInfo.onSale
               ? `<span class="product-card__price-regular tabular">${formatIDR(priceInfo.regularMin)}</span>`
               : ""
@@ -180,35 +180,35 @@ function initShopPage() {
       if (outOfStock) {
         actionHtml = `
           <button class="btn btn--outline product-card__btn" type="button" disabled aria-disabled="true">
-            Out of Stock
+            Stok Habis
           </button>
         `;
       } else if (variable) {
         actionHtml = `
           <a class="btn btn--primary product-card__btn" href="${detailHref}">
-            Select Options
+            Pilih Varian
           </a>
         `;
       } else {
         actionHtml = `
           <button class="btn btn--primary product-card__btn" type="button" data-quick-add="${escapeHtml(product.id)}">
-            Add to Cart
+            Tambah ke Keranjang
           </button>
         `;
       }
 
       const badges = [];
       if (product.featured) {
-        badges.push(`<span class="status-tag status-tag--featured">Featured</span>`);
+        badges.push(`<span class="status-tag status-tag--featured">Unggulan</span>`);
       }
       if (priceInfo.onSale && !outOfStock) {
-        badges.push(`<span class="status-tag status-tag--warning">Sale</span>`);
+        badges.push(`<span class="status-tag status-tag--warning">Promo</span>`);
       }
 
       const eagerAttrs = idx < 3 ? 'decoding="sync"' : 'loading="lazy" decoding="async"';
 
       article.innerHTML = `
-        <a class="product-card__media-link" href="${detailHref}" aria-label="View ${escapeHtml(product.name)}">
+        <a class="product-card__media-link" href="${detailHref}" aria-label="Lihat ${escapeHtml(product.name)}">
           ${badges.length ? `<div class="product-card__badges">${badges.join("")}</div>` : ""}
           <div class="media-frame ratio-4-5">
             <img
@@ -222,7 +222,7 @@ function initShopPage() {
         </a>
         <div class="product-card__body">
           <div class="product-card__meta-row">
-            <span class="product-card__category">${escapeHtml(product.category)}</span>
+            <span class="product-card__category">${escapeHtml(getCategoryLabel(product.category))}</span>
             <span class="status-tag status-tag--${stockMeta.tone}">${escapeHtml(stockMeta.label)}</span>
           </div>
           <h2 class="product-card__title">
@@ -279,14 +279,14 @@ function initShopPage() {
 
     const result = addToCart({ productId, quantity: 1 });
     if (!result.ok) {
-      showNotification({ type: "error", title: "Cannot add item", message: result.error });
+      showNotification({ type: "error", title: "Tidak dapat menambahkan item", message: result.error });
       return;
     }
 
     showNotification({
       type: result.warning ? "warning" : "success",
-      title: "Added to bag",
-      message: result.warning || `${product.name} added to your shopping bag.`,
+      title: "Ditambahkan ke keranjang",
+      message: result.warning || `${product.name} berhasil ditambahkan ke keranjang belanja.`,
     });
     openCartDrawer();
   });

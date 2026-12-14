@@ -113,7 +113,7 @@ function initMenuPage() {
     price.textContent =
       typeof item.price === "number"
         ? formatIDR(item.price, item.indicative)
-        : item.priceLabel || "Ask barista";
+        : item.priceLabel || "Tanya barista";
 
     article.appendChild(main);
     article.appendChild(price);
@@ -137,8 +137,8 @@ function initMenuPage() {
 
     if (statusEl) {
       const catObj = MENU_CATEGORIES.find((c) => c.id === activeCategory);
-      const label = catObj ? catObj.label : "All Offerings";
-      statusEl.textContent = `Showing ${filtered.length} item${filtered.length === 1 ? "" : "s"} in ${label}`;
+      const label = catObj ? catObj.label : "Semua Menu";
+      statusEl.textContent = `Menampilkan ${filtered.length} menu di ${label}`;
     }
 
     if (clearBtn) {
@@ -151,17 +151,17 @@ function initMenuPage() {
 
       const heading = document.createElement("h2");
       heading.className = "section-heading";
-      heading.textContent = "No matching menu items";
+      heading.textContent = "Menu tidak ditemukan";
 
       const msg = document.createElement("p");
       msg.className = "prose";
       msg.textContent =
-        "Try clearing your search term or switching back to All Offerings to browse every drink, bean, and bite.";
+        "Coba hapus kata kunci pencarian atau kembali ke Semua Menu untuk melihat seluruh minuman, biji kopi, dan camilan kami.";
 
       const resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.className = "btn btn--primary";
-      resetBtn.textContent = "Show all menu items";
+      resetBtn.textContent = "Tampilkan semua menu";
       resetBtn.addEventListener("click", () => {
         activeCategory = "all";
         searchQuery = "";
@@ -201,7 +201,7 @@ function initMenuPage() {
 
       const count = document.createElement("span");
       count.className = "menu-group__count";
-      count.textContent = `${itemsInGroup.length} item${itemsInGroup.length === 1 ? "" : "s"}`;
+      count.textContent = `${itemsInGroup.length} menu`;
 
       header.appendChild(h2);
       header.appendChild(count);

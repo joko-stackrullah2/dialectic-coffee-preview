@@ -43,13 +43,13 @@ function initCartPage() {
       couponFeedback = { type: "", message: "" };
       rootEl.innerHTML = `
         <div class="cart-empty">
-          <h2 class="section-heading">Your shopping bag is empty.</h2>
+          <h2 class="section-heading">Keranjang belanja Anda masih kosong.</h2>
           <p class="prose">
-            Explore Dialectic Coffee's Malang highland single-origin beans, daily manual brews, signature Es Kopi, and home-brew gear.
+            Jelajahi biji kopi single origin dataran tinggi Malang, manual brew harian, signature Es Kopi, dan alat seduh rumahan dari Dialectic Coffee.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
-            <a class="btn btn--primary" href="shop.html">Continue Shopping</a>
-            <a class="btn btn--outline" href="../index.html">Back to Home</a>
+            <a class="btn btn--primary" href="shop.html">Lanjut Belanja</a>
+            <a class="btn btn--outline" href="../index.html">Kembali ke Beranda</a>
           </div>
         </div>
       `;
@@ -73,7 +73,7 @@ function initCartPage() {
         return `
           <article class="cart-line" data-cart-line="${escapeHtml(line.key)}">
             <div class="cart-line__product">
-              <a class="cart-line__thumb" href="${detailHref}" aria-label="View ${escapeHtml(line.name)}">
+              <a class="cart-line__thumb" href="${detailHref}" aria-label="Lihat ${escapeHtml(line.name)}">
                 <img src="${resolveSitePath(line.image)}" alt="${escapeHtml(line.name)}" width="84" height="105" loading="lazy">
               </a>
               <div class="cart-line__details">
@@ -81,7 +81,7 @@ function initCartPage() {
                 ${attrs ? `<p class="cart-line__attrs">${escapeHtml(attrs)}</p>` : ""}
                 <p class="cart-line__sku tabular">SKU: ${escapeHtml(line.sku)}</p>
                 <p class="cart-line__unit-price tabular">
-                  ${formatIDR(line.unitPrice)} each
+                  ${formatIDR(line.unitPrice)} / item
                   ${
                     line.onSale
                       ? `<span class="cart-line__regular-price">${formatIDR(line.regularPrice)}</span>`
@@ -92,14 +92,14 @@ function initCartPage() {
             </div>
 
             <div class="cart-line__qty">
-              <div class="qty-stepper" role="group" aria-label="Quantity for ${escapeHtml(line.name)}">
+              <div class="qty-stepper" role="group" aria-label="Jumlah untuk ${escapeHtml(line.name)}">
                 <button
                   class="qty-stepper__btn"
                   type="button"
                   data-qty-dec="${escapeHtml(line.key)}"
-                  aria-label="Decrease quantity of ${escapeHtml(line.name)}"
+                  aria-label="Kurangi jumlah ${escapeHtml(line.name)}"
                 >−</button>
-                <label class="visually-hidden" for="qty-${escapeHtml(line.key)}">Quantity for ${escapeHtml(line.name)}</label>
+                <label class="visually-hidden" for="qty-${escapeHtml(line.key)}">Jumlah untuk ${escapeHtml(line.name)}</label>
                 <input
                   id="qty-${escapeHtml(line.key)}"
                   class="qty-stepper__input tabular"
@@ -108,17 +108,17 @@ function initCartPage() {
                   pattern="[0-9]*"
                   value="${line.quantity}"
                   data-qty-input="${escapeHtml(line.key)}"
-                  aria-label="Quantity for ${escapeHtml(line.name)}"
+                  aria-label="Jumlah untuk ${escapeHtml(line.name)}"
                 >
                 <button
                   class="qty-stepper__btn"
                   type="button"
                   data-qty-inc="${escapeHtml(line.key)}"
                   ${line.quantity >= line.maxStock ? "disabled" : ""}
-                  aria-label="Increase quantity of ${escapeHtml(line.name)}"
+                  aria-label="Tambah jumlah ${escapeHtml(line.name)}"
                 >+</button>
               </div>
-              <span class="cart-line__stock-cap tabular">Max stock: ${line.maxStock}</span>
+              <span class="cart-line__stock-cap tabular">Stok maks: ${line.maxStock}</span>
             </div>
 
             <div class="cart-line__subtotal-col">
@@ -128,7 +128,7 @@ function initCartPage() {
                 type="button"
                 data-remove-line="${escapeHtml(line.key)}"
               >
-                Remove
+                Hapus
               </button>
             </div>
           </article>
@@ -139,7 +139,7 @@ function initCartPage() {
     const demoCouponHintsHtml = STORE_CONFIG.demoMode
       ? `
         <div class="coupon-hints" data-demo-only>
-          <span>Demo codes:</span>
+          <span>Kode demo:</span>
           ${Object.keys(STORE_CONFIG.coupons)
             .map(
               (code) =>
@@ -154,7 +154,7 @@ function initCartPage() {
       ? `
         <div class="coupon-active-pill">
           <span><strong>${escapeHtml(totals.coupon.code)}</strong> · ${escapeHtml(totals.coupon.label)}</span>
-          <button type="button" data-coupon-remove>Remove</button>
+          <button type="button" data-coupon-remove>Hapus</button>
         </div>
       `
       : "";
@@ -162,49 +162,49 @@ function initCartPage() {
     const clearControlHtml = confirmClearOpen
       ? `
         <div class="cart-clear-confirm">
-          <span class="meta-text">Remove all items?</span>
-          <button class="btn btn--primary" type="button" data-clear-confirm>Confirm Clear Cart</button>
-          <button class="btn btn--outline" type="button" data-clear-cancel>Cancel</button>
+          <span class="meta-text">Hapus semua item?</span>
+          <button class="btn btn--primary" type="button" data-clear-confirm>Ya, Kosongkan Keranjang</button>
+          <button class="btn btn--outline" type="button" data-clear-cancel>Batal</button>
         </div>
       `
-      : `<button class="btn btn--outline" type="button" data-clear-open>Clear Cart</button>`;
+      : `<button class="btn btn--outline" type="button" data-clear-open>Kosongkan Keranjang</button>`;
 
     rootEl.innerHTML = `
       <div class="cart-layout">
-        <section aria-label="Shopping bag items">
+        <section aria-label="Daftar item di keranjang belanja">
           <div class="cart-lines-head" aria-hidden="true">
-            <span>Product</span>
-            <span>Quantity</span>
+            <span>Produk</span>
+            <span>Jumlah</span>
             <span>Subtotal</span>
           </div>
 
           <div>${linesHtml}</div>
 
           <div class="cart-lines-footer">
-            <a class="text-link" href="shop.html">Continue Shopping</a>
+            <a class="text-link" href="shop.html">Lanjut Belanja</a>
             ${clearControlHtml}
           </div>
         </section>
 
         <aside class="cart-summary" aria-labelledby="cart-summary-heading">
-          <h2 id="cart-summary-heading" class="cart-summary__title">Order Summary</h2>
+          <h2 id="cart-summary-heading" class="cart-summary__title">Ringkasan Pesanan</h2>
 
           <form class="coupon-box" data-coupon-form novalidate>
-            <label class="coupon-box__label" for="cart-coupon-input">Promo / Demo Coupon</label>
+            <label class="coupon-box__label" for="cart-coupon-input">Kupon Promo / Demo</label>
             <div class="coupon-box__row">
               <input
                 id="cart-coupon-input"
                 class="coupon-box__input"
                 type="text"
                 name="coupon"
-                placeholder="Enter code (e.g. DIA10)"
+                placeholder="Masukkan kode (mis. DIA10)"
                 autocomplete="off"
                 autocorrect="off"
                 autocapitalize="characters"
                 spellcheck="false"
                 data-coupon-input
               >
-              <button class="btn btn--outline" type="submit">Apply</button>
+              <button class="btn btn--outline" type="submit">Terapkan</button>
             </div>
             ${
               couponFeedback.message
@@ -217,36 +217,36 @@ function initCartPage() {
 
           <div class="summary-ledger">
             <div class="summary-row">
-              <span>Subtotal (${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"})</span>
+              <span>Subtotal (${cart.itemCount} item)</span>
               <span class="tabular">${formatIDR(totals.subtotal)}</span>
             </div>
             ${
               totals.discount > 0
                 ? `
                   <div class="summary-row summary-row--discount">
-                    <span>Discount (${escapeHtml(totals.coupon.code)})</span>
+                    <span>Diskon (${escapeHtml(totals.coupon.code)})</span>
                     <span class="tabular">${formatIDR(-totals.discount)}</span>
                   </div>
                 `
                 : ""
             }
             <div class="summary-row">
-              <span>Fulfillment Fee</span>
-              <span class="tabular">Pickup Rp 0 · Delivery from ${formatIDR(STORE_CONFIG.fulfillment.delivery.fee)}</span>
+              <span>Biaya Pengiriman</span>
+              <span class="tabular">Ambil di Toko Rp 0 · Antar mulai ${formatIDR(STORE_CONFIG.fulfillment.delivery.fee)}</span>
             </div>
             <div class="summary-row">
               <span>${escapeHtml(STORE_CONFIG.taxLabel)}</span>
               <span class="tabular">${formatIDR(totals.tax)}</span>
             </div>
             <div class="summary-row summary-row--total">
-              <span>Estimated Total</span>
+              <span>Estimasi Total</span>
               <span class="tabular">${formatIDR(totals.total)}</span>
             </div>
           </div>
 
           <div class="cart-summary__actions">
-            <a class="btn btn--primary" href="checkout.html">Proceed to Checkout</a>
-            <a class="btn btn--outline" href="shop.html">Continue Shopping</a>
+            <a class="btn btn--primary" href="checkout.html">Lanjut ke Checkout</a>
+            <a class="btn btn--outline" href="shop.html">Lanjut Belanja</a>
           </div>
         </aside>
       </div>
@@ -261,7 +261,7 @@ function initCartPage() {
       if (!line) return;
       const res = updateCartItemQuantity(key, line.quantity - 1);
       if (res.removed) {
-        showNotification({ type: "info", message: `${line.name} removed from your bag.` });
+        showNotification({ type: "info", message: `${line.name} dihapus dari keranjang belanja.` });
       }
       return;
     }
@@ -284,7 +284,7 @@ function initCartPage() {
       const line = getCart().items.find((i) => i.key === key);
       removeCartItem(key);
       if (line) {
-        showNotification({ type: "info", message: `${line.name} removed from your bag.` });
+        showNotification({ type: "info", message: `${line.name} dihapus dari keranjang belanja.` });
       }
       return;
     }
@@ -303,7 +303,7 @@ function initCartPage() {
 
     if (event.target.closest("[data-clear-confirm]")) {
       clearCart();
-      showNotification({ type: "info", title: "Cart cleared", message: "All items were removed from your bag." });
+      showNotification({ type: "info", title: "Keranjang dikosongkan", message: "Semua item telah dihapus dari keranjang belanja Anda." });
       return;
     }
 
@@ -320,8 +320,8 @@ function initCartPage() {
     if (event.target.closest("[data-coupon-remove]")) {
       const res = removeCoupon();
       if (res.ok) {
-        couponFeedback = { type: "success", message: `Coupon ${res.removedCode} removed.` };
-        showNotification({ type: "info", message: `Coupon ${res.removedCode} removed.` });
+        couponFeedback = { type: "success", message: `Kupon ${res.removedCode} telah dihapus.` };
+        showNotification({ type: "info", message: `Kupon ${res.removedCode} telah dihapus.` });
         render();
       }
     }
@@ -339,7 +339,7 @@ function initCartPage() {
     const parsed = Number.parseInt(qtyInput.value.trim(), 10);
     if (!Number.isFinite(parsed)) {
       qtyInput.value = String(line.quantity);
-      showNotification({ type: "error", message: "Enter a whole number for quantity." });
+      showNotification({ type: "error", message: "Masukkan angka bulat untuk jumlah item." });
       return;
     }
 
@@ -347,7 +347,7 @@ function initCartPage() {
     if (res.removed) {
       showNotification({
         type: "info",
-        message: `${line.name} removed after quantity was set to 0.`,
+        message: `${line.name} dihapus setelah jumlah diatur ke 0.`,
       });
     } else if (res.warning) {
       showNotification({ type: "warning", message: res.warning });
@@ -366,13 +366,13 @@ function initCartPage() {
 
     if (!res.ok) {
       couponFeedback = { type: "error", message: res.error };
-      showNotification({ type: "error", title: "Coupon not applied", message: res.error });
+      showNotification({ type: "error", title: "Kupon tidak diterapkan", message: res.error });
       render();
       return;
     }
 
     couponFeedback = { type: "success", message: res.message };
-    showNotification({ type: "success", title: "Coupon applied", message: res.message });
+    showNotification({ type: "success", title: "Kupon diterapkan", message: res.message });
     render();
   });
 
